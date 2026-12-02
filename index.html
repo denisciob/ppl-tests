@@ -2,120 +2,106 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>PPL Tests</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>PPL(A) Tests</title>
+  <link rel="icon" href="cessna.png">
+  <link rel="apple-touch-icon" href="cessna.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<img src="cessna.png" id="cessna-logo" alt="Cessna 172 YR-MDP" />
-<audio id="bg-music" loop>
-  <source src="chill.mp3" type="audio/mpeg">
-</audio>
-<div id="login-section">
-  <h2>Login</h2>
-  <input id="login-username" placeholder="Username">
-  <input id="login-password" type="password" placeholder="Password">
-  <button onclick="login()">Login</button>
-  <p>
-    No account?
-    <button onclick="showRegister()">Register</button>
-  </p>
-</div>
+  <audio id="bg-music" loop preload="none">
+    <source src="chill.mp3" type="audio/mpeg">
+  </audio>
 
-<div id="register-section" style="display:none">
-  <h2>Register</h2>
-  <input id="reg-username" placeholder="Username">
-  <input id="reg-password" type="password" placeholder="Password">
-  <input id="reg-firstname" placeholder="First name">
-  <input id="reg-lastname" placeholder="Last name">
-  <input id="reg-birthdate" type="date">
-  <button onclick="register()">Create account</button>
-  <button onclick="showLogin()">Back</button>
-</div>
+  <!-- Top bar (shown after login) -->
+  <header id="topbar" class="topbar hidden">
+    <button id="tb-back" class="icon-btn hidden" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="tb-title">
+      <span id="tb-title">PPL(A)</span>
+      <small id="tb-sub"></small>
+    </div>
+    <div id="tb-extra" class="tb-extra"></div>
+    <button id="tb-menu" class="icon-btn" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
 
-<div id="subject-section" style="display:none">
-  <h2 class="subject-hint">Select subject</h2>
+  <!-- All screens are rendered here -->
+  <main id="view" class="view"></main>
 
-  <select id="subject-select">
-    <option value="knowledge">Knowledge</option>
-    <option value="meteorology">Meteorology</option>
-    <option value="navigation">Navigation</option>
-    <option value="airlaw">Air Law</option>
-    <option value="hp">Human Performances</option>
-    <option value="communication">Communication</option>
-    <option value="pof">Principles of Flight</option>
-    <option value="planning">Flight Performance and Planning</option>
-    <option value="agk">Aircraft General Knowledge</option>
-    <option value="procedures">Operational Procedures</option>
-  </select>
+  <!-- Side menu -->
+  <div id="sheet-backdrop" class="backdrop hidden"></div>
+  <aside id="sheet" class="sheet" aria-hidden="true">
+    <div class="sheet-head">
+      <div class="avatar" id="sheet-avatar">P</div>
+      <div>
+        <strong id="sheet-name">Pilot</strong>
+        <small id="sheet-user"></small>
+      </div>
+    </div>
+    <nav class="sheet-nav">
+      <button data-action="home"><span>🏠</span>Home</button>
+      <button data-action="history"><span>📊</span>Exam history</button>
+      <button data-action="toggle-dark"><span>🌙</span><em id="lbl-dark">Dark mode</em><i class="switch" id="sw-dark"></i></button>
+      <button data-action="toggle-music"><span>🎵</span><em>Music</em><i class="switch" id="sw-music"></i></button>
+      <button data-action="toggle-shuffle"><span>🔀</span><em>Shuffle answer options</em><i class="switch" id="sw-shuffle"></i></button>
+      <button data-action="toggle-autonext"><span>⏭️</span><em>Auto-advance after a correct answer</em><i class="switch" id="sw-autonext"></i></button>
+      <button data-action="toggle-extras"><span>➕</span><em>Include extra questions in exams</em><i class="switch" id="sw-extras"></i></button>
+      <button data-action="logout" class="danger"><span>🚪</span>Log out</button>
+    </nav>
+    <p class="sheet-foot">50 questions · 30 min · pass mark 95%</p>
+  </aside>
 
-  <button onclick="confirmSubject()">Confirm</button>
-</div>
-
-<div id="start-section" style="display:none">
-  <h2>Click when you are ready to start the test</h2>
-  <button onclick="startTest()">START TEST</button>
-</div>
-
-<div id="quiz-section" style="display:none">
-  <div class="top-actions"> 
-    <span id="welcome"></span>
-    <div>
-      <button id="music-toggle" onclick="toggleMusic()" style="margin-right: 5px;">🔊</button>
-      <button id="dark-toggle" onclick="toggleDarkMode()">🌙</button>
-      <button onclick="logout()">Logout</button>
+  <!-- Generic dialog -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions" id="modal-actions"></div>
     </div>
   </div>
 
-  <h1 id="exam-title">EXAM</h1>
-
-  <div class="top-bar">
-    <div id="timer"></div>
-    <div id="progress"></div>
-  </div>
-
-  <div id="quiz"></div>
-
-  <div class="nav-buttons">
-    <button id="prev">Previous</button>
-    <button id="next">Next</button>
-  </div>
-
-  <div id="question-grid"></div>
-
-  <button id="submit">Submit Test</button>
-  
-  <div id="result"></div>
-</div>
-
-<div id="result-section" style="display:none">
-  <h1>Exam Finished</h1>
-  
-  <div id="score-display" style="text-align: center; margin-bottom: 30px;">
+  <!-- Annex viewer with zoom and drawing -->
+  <div id="image-viewer" class="viewer hidden">
+    <div class="viewer-bar">
+      <button class="vbtn" id="v-close" aria-label="Close">✕</button>
+      <div class="v-group">
+        <button class="vbtn" id="v-zoom-out" aria-label="Zoom out">−</button>
+        <span id="v-zoom-lbl">100%</span>
+        <button class="vbtn" id="v-zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="v-group">
+        <button class="vbtn v-mode active" id="v-pan" title="Move">✋</button>
+        <button class="vbtn v-mode" id="v-draw" title="Draw">✏️</button>
+      </div>
     </div>
-
-  <h3>History</h3>
-  <div id="history-list">
+    <div class="viewer-stage" id="v-stage">
+      <div class="canvas-container" id="v-box">
+        <img id="viewer-img" src="" alt="Annex">
+        <canvas id="viewer-canvas"></canvas>
+      </div>
     </div>
-
-  <button onclick="returnToSubjects()" style="margin-top: 20px; width: 100%; padding: 15px; background-color: #3498db; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">
-    Back
-  </button>
-</div>
-
-<div id="image-viewer" style="display:none;">
-  <div class="viewer-content">
-    <button class="close-btn" onclick="closeImageViewer()">✖</button>
-    <div class="canvas-container">
-      <img id="viewer-img" src="" alt="Exam Annex">
-      <canvas id="viewer-canvas"></canvas>
-    </div>
-    <div class="viewer-controls">
-      <button onclick="clearCanvas()">Remove annotations</button>
+    <div class="viewer-bar bottom">
+      <div class="v-group colors" id="v-colors">
+        <button class="dot active" data-color="#e53935" style="--c:#e53935"></button>
+        <button class="dot" data-color="#1e88e5" style="--c:#1e88e5"></button>
+        <button class="dot" data-color="#43a047" style="--c:#43a047"></button>
+        <button class="dot" data-color="#111111" style="--c:#111111"></button>
+      </div>
+      <div class="v-group">
+        <button class="vbtn wide" id="v-undo">↶ Undo</button>
+        <button class="vbtn wide" id="v-clear">Clear all</button>
+      </div>
     </div>
   </div>
-</div>
 
-<script src="app.js"></script>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>

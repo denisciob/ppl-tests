@@ -1,13 +1,7 @@
-document.body.classList.add('menu-active');
-const TEST_TIME_SECONDS = 1800;
-const PASS_PERCENTAGE = 95;
-const QUESTIONS_PER_TEST = 50;
+/* =====================================================================
+   PPL(A) Tests – ECQB question bank + learning / exam app
+   ===================================================================== */
 
-/* USERS */
-let users = JSON.parse(localStorage.getItem("users")) || [];
-let currentUser = null;
-
-/* QUESTION BANK */
 const questionBanks = {
   knowledge: [
 {
@@ -1598,7 +1592,7 @@ const questionBanks = {
     "Mississippi",
     "Volga"
   ],
-  correctIndex: 0
+  correctIndex: 1
 },
 {
   question: "Ce este fotosinteza?",
@@ -2144,7 +2138,7 @@ correctIndex: 1
 {
 question: "Ce animal are cea mai mare forță relativă la greutatea sa?",
 options: ["Leul", "Gândacul rinocer", "Furnica", "Cangurul"],
-correctIndex: 2
+correctIndex: 1
 },
 {
 question: "Ce reptilă are capacitatea de a-și schimba culoarea pentru camuflaj?",
@@ -5935,8 +5929,8 @@ correctIndex: 1
         "Southwest",
         "Northwest"
       ],
-      correctIndex: 1,
-      explanation: "By analyzing the OBS (Omni Bearing Selector) setting, the 'TO/FROM' flag, and the needle deflection on the instrument depicted in the image, one can triangulate the aircraft's current radial, placing it firmly in the South-East quadrant relative to the VOR."
+      correctIndex: 0,
+      explanation: "OBS is set to 210° and the flag shows TO with the needle centred: the aircraft is on the 210° course TO the station, i.e. on the reciprocal radial 030° (FROM). Radial 030° lies to the north-east of the VOR, so the aircraft is located north-east of the station. Rule: with a TO flag, the aircraft is on the opposite side of the station from the selected course (210° + 180° = 030°)."
     },
     {
       id: 122,
@@ -13835,540 +13829,3071 @@ pof: [
   ]
 };
 
-/* ELEMENTS */
-const loginSection = document.getElementById("login-section");
-const registerSection = document.getElementById("register-section");
-const subjectSection = document.getElementById("subject-section");
-const startSection = document.getElementById("start-section");
-const quizSection = document.getElementById("quiz-section");
+/* =====================================================================
+   EXTRA QUESTIONS – additional questions covering EASA PPL(A) syllabus
+   topics not included in the ECQB excerpt. Each one lists its source.
+   They are appended after the original questions of each subject.
+   ===================================================================== */
+const extraQuestions = {
+  "airlaw": [
+    {
+      "question": "What is the minimum flight instruction required for the issue of a PPL(A) under Part-FCL?",
+      "options": [
+        "30 hours, including 15 hours dual and 6 hours supervised solo",
+        "45 hours, including 25 hours dual and 10 hours supervised solo",
+        "40 hours, including 20 hours dual and 10 hours supervised solo",
+        "45 hours, including 20 hours dual and 15 hours supervised solo"
+      ],
+      "correctIndex": 1,
+      "explanation": "FCL.210.A requires at least 45 hours of flight instruction in aeroplanes or TMGs (up to 5 of them may be in an FSTD), including at least 25 hours of dual instruction and 10 hours of supervised solo flight time. 30 h / 15 h dual / 6 h solo are the LAPL(A) figures.",
+      "source": "Part-FCL FCL.210.A (Reg. (EU) 1178/2011, EASA Easy Access Rules for Aircrew)"
+    },
+    {
+      "question": "The solo cross-country flight required for the PPL(A) must be at least...",
+      "options": [
+        "150 km (80 NM), with one full-stop landing at an aerodrome different from the departure aerodrome",
+        "185 km (100 NM), with full-stop landings at two aerodromes different from the departure aerodrome",
+        "270 km (150 NM), with full-stop landings at two aerodromes different from the departure aerodrome",
+        "540 km (300 NM), with full-stop landings at two aerodromes different from the departure aerodrome"
+      ],
+      "correctIndex": 2,
+      "explanation": "The 10 hours of supervised solo must include at least 5 hours of solo cross-country, with at least one cross-country flight of at least 270 km (150 NM) during which full-stop landings are made at 2 aerodromes different from the departure aerodrome.",
+      "source": "Part-FCL FCL.210.A(a)(2)"
+    },
+    {
+      "question": "A PPL(A) holder wants to carry passengers. Which recent experience is required?",
+      "options": [
+        "3 take-offs, approaches and landings in the preceding 90 days in an aircraft of the same type or class",
+        "3 take-offs and landings in the preceding 30 days in any aircraft",
+        "1 hour of flight time with an instructor in the preceding 12 months",
+        "5 take-offs and landings in the preceding 60 days as pilot-in-command"
+      ],
+      "correctIndex": 0,
+      "explanation": "FCL.060 states that a pilot shall not carry passengers as PIC unless he/she has carried out, in the preceding 90 days, at least 3 take-offs, approaches and landings in an aircraft of the same type or class (or an FFS representing it).",
+      "source": "Part-FCL FCL.060(b)(1)"
+    },
+    {
+      "question": "A PPL(A) holder with a night rating but without an instrument rating wants to carry passengers at night. What is required in addition to the normal 90-day recency?",
+      "options": [
+        "Nothing, the day recency is sufficient",
+        "At least 3 of the take-offs and landings must have been at night in the preceding 30 days",
+        "A night flight with an instructor every 12 months",
+        "At least 1 take-off, approach and landing at night in the preceding 90 days"
+      ],
+      "correctIndex": 3,
+      "explanation": "To carry passengers at night, a pilot without an IR must have carried out in the preceding 90 days at least 1 take-off, approach and landing at night in an aircraft of the same type or class (FCL.060(b)(2)).",
+      "source": "Part-FCL FCL.060(b)(2)"
+    },
+    {
+      "question": "What is the period of validity of a single-engine piston (SEP land) class rating?",
+      "options": [
+        "12 months",
+        "24 months",
+        "36 months",
+        "60 months"
+      ],
+      "correctIndex": 1,
+      "explanation": "Class and type ratings are generally valid for 12 months, except single-pilot single-engine class ratings (SEP, TMG), which are valid for 24 months.",
+      "source": "Part-FCL FCL.740 / UK CAA guidance on rating validity"
+    },
+    {
+      "question": "Which requirements allow a SEP(land) class rating to be revalidated by experience?",
+      "options": [
+        "12 hours of flight time within the 12 months before expiry, incl. 6 hours as PIC, 12 take-offs and 12 landings, and a refresher training flight of at least 1 hour with an FI or CRI",
+        "6 hours of flight time within the 24 months before expiry and 6 take-offs and landings",
+        "A proficiency check with an examiner is always required",
+        "10 hours of flight time as PIC within the last 24 months, no instructor flight required"
+      ],
+      "correctIndex": 0,
+      "explanation": "FCL.740.A(b)(1)(ii): within the 12 months preceding expiry, 12 hours of flight time in the class including 6 hours as PIC, 12 take-offs and 12 landings, plus refresher training of at least 1 hour total flight time with an FI or CRI. Alternatively, a proficiency check with an examiner can be passed within the 3 months before expiry.",
+      "source": "Part-FCL FCL.740.A(b)(1)(ii) – EU (EASA) text; note that the UK CAA version differs"
+    },
+    {
+      "question": "A 35-year-old pilot is issued a class 2 medical certificate. For how long is it valid?",
+      "options": [
+        "12 months",
+        "24 months",
+        "60 months, but it ceases to be valid at the age of 42",
+        "Unlimited, until the age of 40"
+      ],
+      "correctIndex": 2,
+      "explanation": "MED.A.045: class 2 certificates are valid for 60 months until the holder reaches 40; a certificate issued before 40 ceases to be valid when the holder reaches 42. From 40 to 50 the validity is 24 months, and from 50 it is 12 months.",
+      "source": "Part-MED MED.A.045 (Reg. (EU) 2019/27)"
+    },
+    {
+      "question": "What is the validity of a class 2 medical certificate for a 45-year-old pilot?",
+      "options": [
+        "24 months",
+        "60 months",
+        "12 months",
+        "6 months"
+      ],
+      "correctIndex": 0,
+      "explanation": "For licence holders aged between 40 and 50, a class 2 medical certificate is valid for 24 months (a certificate issued before 50 ceases to be valid at 51).",
+      "source": "Part-MED MED.A.045(a)(3)"
+    },
+    {
+      "question": "A pilot has been assessed at language proficiency Level 4 (Operational). When must the proficiency be re-assessed?",
+      "options": [
+        "Every 2 years",
+        "Every 6 years",
+        "Never",
+        "Every 4 years"
+      ],
+      "correctIndex": 3,
+      "explanation": "Language proficiency must be re-assessed every 4 years for the operational level (Level 4) and every 6 years for the extended level (Level 5). Expert level (Level 6) does not need re-assessment.",
+      "source": "Part-FCL FCL.055; EASA FAQ n.142108; Romanian CAA (AACR) language proficiency page"
+    },
+    {
+      "question": "Except for take-off and landing, what is the minimum height for a VFR flight over the congested areas of cities, towns or settlements?",
+      "options": [
+        "500 ft above the highest obstacle within a radius of 150 m",
+        "1000 ft above the highest obstacle within a radius of 600 m from the aircraft",
+        "1500 ft above ground level",
+        "2000 ft above the highest obstacle within 8 km"
+      ],
+      "correctIndex": 1,
+      "explanation": "SERA.5005(f)(1): over congested areas or open-air assemblies of persons, VFR flights shall not be flown at a height less than 300 m (1000 ft) above the highest obstacle within a radius of 600 m from the aircraft.",
+      "source": "SERA.5005(f)(1) (Reg. (EU) 923/2012)"
+    },
+    {
+      "question": "Elsewhere than over congested areas, what is the minimum height for a VFR flight (except for take-off and landing)?",
+      "options": [
+        "150 m (500 ft) above the ground or water, or above the highest obstacle within a radius of 150 m",
+        "300 m (1000 ft) above the ground",
+        "100 m (300 ft) above the highest obstacle",
+        "There is no minimum height outside congested areas"
+      ],
+      "correctIndex": 0,
+      "explanation": "SERA.5005(f)(2): elsewhere, VFR flights shall not be flown at a height less than 150 m (500 ft) above the ground or water, or 150 m (500 ft) above the highest obstacle within a radius of 150 m from the aircraft.",
+      "source": "SERA.5005(f)(2)"
+    },
+    {
+      "question": "Which speed limitation applies to VFR flights in airspace classes C, D and E below 10 000 ft AMSL?",
+      "options": [
+        "140 kt IAS",
+        "200 kt IAS",
+        "250 kt IAS",
+        "No speed limitation"
+      ],
+      "correctIndex": 2,
+      "explanation": "According to SERA Appendix 4, a speed limitation of 250 kt IAS applies to VFR flights below 3050 m (10 000 ft) AMSL in classes C, D, E, F and G (unless approved otherwise by the competent authority).",
+      "source": "SERA.6001 and Appendix 4; GM1 SERA.6001"
+    },
+    {
+      "question": "A VFR flight in level cruise above 3000 ft AMSL follows a magnetic track of 270°. Which cruising level is appropriate according to the table of cruising levels?",
+      "options": [
+        "FL 55",
+        "FL 60",
+        "FL 70",
+        "FL 65"
+      ],
+      "correctIndex": 3,
+      "explanation": "For magnetic tracks from 180° to 359°, VFR flights use even thousands + 500 ft (FL 45, 65, 85...). For tracks 000°–179°, VFR uses odd thousands + 500 ft (FL 35, 55, 75...). FL 60 and FL 70 are IFR levels.",
+      "source": "SERA.5005(g) and SERA Appendix 3 (Table of cruising levels)"
+    },
+    {
+      "question": "A power-driven aeroplane and a sailplane are converging at approximately the same level. Which one has to give way?",
+      "options": [
+        "The sailplane, because it is more manoeuvrable",
+        "The aircraft which has the other on its right",
+        "The power-driven aeroplane",
+        "The aircraft at the higher level"
+      ],
+      "correctIndex": 2,
+      "explanation": "SERA.3210: power-driven heavier-than-air aircraft shall give way to airships, sailplanes and balloons; airships give way to sailplanes and balloons; sailplanes give way to balloons. Power-driven aircraft also give way to aircraft towing other aircraft or objects.",
+      "source": "SERA.3210(c)(2)"
+    },
+    {
+      "question": "An aircraft is overtaking another aircraft. How must the overtaking aircraft keep clear?",
+      "options": [
+        "By altering its heading to the right",
+        "By altering its heading to the left",
+        "By climbing above the other aircraft",
+        "The overtaken aircraft has to give way"
+      ],
+      "correctIndex": 0,
+      "explanation": "The aircraft being overtaken has the right-of-way. The overtaking aircraft, whether climbing, descending or in level flight, shall keep out of the way by altering its heading to the right.",
+      "source": "SERA.3210(c)(3); ICAO Annex 2, 3.2.2.4"
+    },
+    {
+      "question": "Two aeroplanes are approaching an aerodrome for landing at the same time. Which one has the right-of-way?",
+      "options": [
+        "The faster aeroplane",
+        "The aeroplane at the lower level",
+        "The aeroplane at the higher level",
+        "The aeroplane which first reported on frequency"
+      ],
+      "correctIndex": 1,
+      "explanation": "When two or more heavier-than-air aircraft are approaching an aerodrome to land, the aircraft at the higher level shall give way to the aircraft at the lower level (the lower one shall not cut in front of another on final approach).",
+      "source": "SERA.3210(d) – landing"
+    },
+    {
+      "question": "In which airspace class are VFR flights separated from IFR flights?",
+      "options": [
+        "Class C",
+        "Class D",
+        "Class E",
+        "Class G"
+      ],
+      "correctIndex": 0,
+      "explanation": "SERA.8001(b): ATC provides separation between IFR flights and VFR flights in class C. In class D, VFR flights only receive traffic information about other flights; in class E VFR flights are not subject to ATC clearance.",
+      "source": "SERA.8001 and SERA Appendix 4"
+    },
+    {
+      "question": "According to SERA, how is all airspace above FL 195 classified?",
+      "options": [
+        "Class A",
+        "Class B",
+        "Class C",
+        "Class E"
+      ],
+      "correctIndex": 2,
+      "explanation": "SERA.6001(b): the airspace classification shall be appropriate to the needs of the Member States, except that all airspace above FL 195 shall be classified as class C.",
+      "source": "SERA.6001(b)"
+    },
+    {
+      "question": "What are the VMC minima for a VFR flight in airspace class G at or below 3000 ft AMSL (or 1000 ft above terrain, whichever is higher)?",
+      "options": [
+        "8 km flight visibility, 1500 m horizontally and 1000 ft vertically from cloud",
+        "1500 m flight visibility, 300 m from cloud",
+        "5 km flight visibility, 1500 m horizontally and 1000 ft vertically from cloud",
+        "5 km flight visibility, clear of cloud and with the surface in sight"
+      ],
+      "correctIndex": 3,
+      "explanation": "SERA.5001 Table S5-1: in classes F and G at and below 900 m (3000 ft) AMSL or 300 m (1000 ft) above terrain, the minima are 5 km flight visibility, clear of cloud and with the surface in sight. Lower visibilities (not less than 1500 m) may be permitted by the competent authority, e.g. at 140 kt IAS or less.",
+      "source": "SERA.5001, Table S5-1"
+    },
+    {
+      "question": "Under SERA, if VFR flights at night are permitted, what is the minimum ceiling?",
+      "options": [
+        "600 ft",
+        "1000 ft",
+        "1500 ft",
+        "3000 ft"
+      ],
+      "correctIndex": 2,
+      "explanation": "SERA.5005(c)(3): for VFR at night, the VMC minima apply except that the ceiling shall not be less than 450 m (1500 ft) and the reduced flight visibility provisions do not apply. If leaving the vicinity of an aerodrome, a flight plan must be submitted.",
+      "source": "SERA.5005(c)"
+    },
+    {
+      "question": "When should a flight plan for a flight to be provided with air traffic services normally be submitted at the latest (unless a shorter time is prescribed)?",
+      "options": [
+        "At least 10 minutes before departure",
+        "At least 60 minutes before departure",
+        "At least 3 hours before departure",
+        "At least 24 hours before departure"
+      ],
+      "correctIndex": 1,
+      "explanation": "SERA.4001: unless otherwise prescribed by the competent authority, a flight plan shall be submitted at least 60 minutes before departure (at least 3 hours before EOBT for flights subject to air traffic flow management measures).",
+      "source": "SERA.4001(d) (Reg. (EU) 923/2012 as amended)"
+    },
+    {
+      "question": "What colours does a mandatory instruction sign at an aerodrome (e.g. a runway-holding position sign) have?",
+      "options": [
+        "Black inscription on a yellow background",
+        "Yellow inscription on a black background",
+        "White inscription on a green background",
+        "White inscription on a red background"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mandatory instruction signs (runway designation, runway-holding position, NO ENTRY) have a white inscription on a red background and may not be passed without ATC clearance. Location signs are yellow on black, direction signs black on yellow.",
+      "source": "ICAO Annex 14 Vol. I, 5.4.2; CS ADR-DSN.N"
+    },
+    {
+      "question": "Which colour are taxiway edge lights?",
+      "options": [
+        "Blue",
+        "Green",
+        "White",
+        "Yellow"
+      ],
+      "correctIndex": 0,
+      "explanation": "Taxiway edge lights are omnidirectional blue lights; taxiway centre line lights are green. Runway edge lights are white, runway threshold lights green and runway end lights red.",
+      "source": "ICAO Annex 14 Vol. I, 5.3.16–5.3.17; SKYbrary 'Taxiway Lighting'"
+    },
+    {
+      "question": "Which colour are runway threshold lights, as seen from an aircraft on the approach?",
+      "options": [
+        "Red",
+        "Green",
+        "White",
+        "Blue"
+      ],
+      "correctIndex": 1,
+      "explanation": "Runway threshold lights are unidirectional green lights showing towards the approach; they mark the beginning of the available landing distance. Runway end lights are red and show towards the runway.",
+      "source": "ICAO Annex 14 Vol. I, 5.3.10; SKYbrary 'Runway Lighting'"
+    },
+    {
+      "question": "Which ICAO Annex contains the Rules of the Air?",
+      "options": [
+        "Annex 1",
+        "Annex 6",
+        "Annex 2",
+        "Annex 11"
+      ],
+      "correctIndex": 2,
+      "explanation": "Annex 1: Personnel Licensing; Annex 2: Rules of the Air; Annex 6: Operation of Aircraft; Annex 7: Nationality and Registration Marks; Annex 8: Airworthiness; Annex 11: Air Traffic Services; Annex 13: Accident Investigation; Annex 14: Aerodromes; Annex 15: Aeronautical Information Services.",
+      "source": "Convention on International Civil Aviation (Chicago, 1944) – Annexes"
+    },
+    {
+      "question": "Which ICAO Annex deals with aircraft nationality and registration marks?",
+      "options": [
+        "Annex 7",
+        "Annex 8",
+        "Annex 13",
+        "Annex 17"
+      ],
+      "correctIndex": 0,
+      "explanation": "Annex 7 covers aircraft nationality and registration marks. Annex 8 covers airworthiness, Annex 13 accident and incident investigation and Annex 17 security against acts of unlawful interference.",
+      "source": "Convention on International Civil Aviation – Annex 7"
+    },
+    {
+      "question": "Which international agreement created the International Civil Aviation Organization (ICAO)?",
+      "options": [
+        "The Warsaw Convention (1929)",
+        "The Chicago Convention (1944)",
+        "The Tokyo Convention (1963)",
+        "The Paris Convention (1919)"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Convention on International Civil Aviation, signed in Chicago on 7 December 1944, established ICAO and the framework of Standards and Recommended Practices published as its Annexes.",
+      "source": "ICAO – Convention on International Civil Aviation (Doc 7300)"
+    },
+    {
+      "question": "Survivors on the ground display the ground-air visual signal 'X'. What does it mean?",
+      "options": [
+        "Require assistance",
+        "No / negative",
+        "Proceeding in this direction",
+        "Require medical assistance"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ground-air visual signal code for use by survivors: V = require assistance, X = require medical assistance, N = no or negative, Y = yes or affirmative, arrow = proceeding in this direction.",
+      "source": "ICAO Annex 12, Appendix (Search and rescue signals); SERA Appendix 1"
+    },
+    {
+      "question": "By day, an intercepting aircraft rocks its wings in front of you and then makes a slow level turn. How do you acknowledge as the intercepted aircraft?",
+      "options": [
+        "Rock the wings and follow the interceptor",
+        "Lower the landing gear",
+        "Make an abrupt break-away climbing turn",
+        "Flash the landing lights and continue on your heading"
+      ],
+      "correctIndex": 0,
+      "explanation": "The signal means 'You have been intercepted. Follow me.' The intercepted aircraft acknowledges by rocking its wings (at night also flashing navigation lights at irregular intervals) and follows; it should also try to contact the interceptor on 121.5 MHz and squawk 7700 unless instructed otherwise.",
+      "source": "SERA Appendix 1, interception signals; SERA.11015"
+    }
+  ],
+  "hp": [
+    {
+      "question": "According to EASA Part-NCO, when must flight crew use supplemental oxygen if the pilot cannot determine how lack of oxygen will affect the occupants?",
+      "options": [
+        "Continuously above 5000 ft",
+        "For any period exceeding 30 minutes when the cabin pressure altitude is between 10 000 ft and 13 000 ft, and at all times above 13 000 ft",
+        "Only above 18 000 ft",
+        "Only when hypoxia symptoms appear"
+      ],
+      "correctIndex": 1,
+      "explanation": "NCO.OP.190(b): crew members performing essential duties use supplemental oxygen for any period in excess of 30 minutes when the cabin pressure altitude is between 10 000 ft and 13 000 ft, and all occupants use it whenever it is above 13 000 ft.",
+      "source": "Part-NCO NCO.OP.190 (Reg. (EU) 965/2012)"
+    },
+    {
+      "question": "What is the minimum recommended time between a single no-decompression scuba dive and a flight?",
+      "options": [
+        "2 hours",
+        "6 hours",
+        "12 hours",
+        "No waiting time is necessary"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nitrogen absorbed while diving can come out of solution at reduced cabin pressure and cause decompression sickness. Divers Alert Network recommends at least 12 hours after a single no-decompression dive, at least 18 hours after repetitive or multi-day diving and substantially longer after dives requiring decompression stops.",
+      "source": "Divers Alert Network – Guidelines for flying after diving; FAA AIM 8-1-2"
+    },
+    {
+      "question": "Approximately how long do the eyes need to adapt fully to darkness?",
+      "options": [
+        "About 2 minutes",
+        "About 30 minutes",
+        "About 5 minutes",
+        "About 3 hours"
+      ],
+      "correctIndex": 1,
+      "explanation": "The rods need about 30 minutes to reach full dark adaptation. A single exposure to bright white light can destroy the adaptation; dim red cockpit lighting helps preserve it.",
+      "source": "FAA Pilot's Handbook of Aeronautical Knowledge (PHAK), ch. 17 'Aeromedical Factors'"
+    },
+    {
+      "question": "Why should a pilot at night look slightly to the side of an object instead of directly at it?",
+      "options": [
+        "Because the cones in the fovea are more sensitive in darkness",
+        "To avoid the autokinetic illusion",
+        "Because the fovea contains only cones, which are insensitive in low light – the rods are located around it",
+        "Because the blind spot is located in the centre of the retina"
+      ],
+      "correctIndex": 2,
+      "explanation": "The fovea (centre of the retina) contains only cones, which need bright light. Night vision relies on the rods in the periphery, so off-centre viewing (about 10° away from the object) gives better night vision. The blind spot is where the optic nerve leaves the eye, not in the centre.",
+      "source": "FAA PHAK, ch. 17 'Vision in flight'"
+    },
+    {
+      "question": "A pilot stares at a single stationary light against a dark background for several seconds. Which illusion may occur?",
+      "options": [
+        "Autokinesis – the light appears to move",
+        "False horizon",
+        "Somatogravic illusion",
+        "Coriolis illusion"
+      ],
+      "correctIndex": 0,
+      "explanation": "Autokinesis: a static light stared at in the dark appears to move after a few seconds. It can be prevented by moving the eyes and not fixating on a single light.",
+      "source": "FAA PHAK, ch. 17 'Visual illusions'"
+    },
+    {
+      "question": "During a night approach over water or featureless terrain with no lights before the runway (\"black-hole approach\"), what is the typical illusion and risk?",
+      "options": [
+        "The pilot feels lower than he is and flies a too high approach",
+        "The pilot feels higher than he is and tends to fly a too low approach",
+        "The runway appears closer, causing an early flare",
+        "The illusion only affects the perception of speed"
+      ],
+      "correctIndex": 1,
+      "explanation": "Without visual cues below the approach path, the pilot gets the illusion of being too high and tends to descend below the correct glide path – a classic cause of controlled flight into terrain short of the runway. Use the PAPI/VASI or a stabilised approach with altitude checks.",
+      "source": "FAA PHAK, ch. 17 'Landing illusions'"
+    },
+    {
+      "question": "What illusion does a narrower-than-usual runway create during the approach?",
+      "options": [
+        "The aircraft seems lower than it is – the pilot flies too high",
+        "The aircraft seems faster than it is",
+        "No illusion, only the width perception changes",
+        "The aircraft seems higher than it is – the pilot tends to fly a lower approach"
+      ],
+      "correctIndex": 3,
+      "explanation": "A narrower-than-usual runway creates the illusion of being at a greater height, so the pilot tends to fly a lower approach (risk of hitting obstacles or landing short). A wider runway has the opposite effect.",
+      "source": "FAA PHAK, ch. 17 'Landing illusions'"
+    },
+    {
+      "question": "What effect can atmospheric haze have on the approach?",
+      "options": [
+        "The runway appears farther away, so the pilot tends to fly a low approach",
+        "The runway appears closer, so the pilot tends to fly a high approach",
+        "Haze causes an illusion of banking",
+        "Haze has no effect on distance perception"
+      ],
+      "correctIndex": 0,
+      "explanation": "Atmospheric haze can create the illusion of being at a greater distance and height from the runway, so the pilot has a tendency to be low on the approach.",
+      "source": "FAA PHAK, ch. 17 'Landing illusions'"
+    },
+    {
+      "question": "The personal checklist \"I'M SAFE\" is used before flight to assess...",
+      "options": [
+        "the aircraft's airworthiness",
+        "the weather at the destination",
+        "the pilot's own fitness: Illness, Medication, Stress, Alcohol, Fatigue, Emotion",
+        "passenger briefing items"
+      ],
+      "correctIndex": 2,
+      "explanation": "I'M SAFE is a self-assessment checklist: Illness, Medication, Stress, Alcohol, Fatigue, Emotion (sometimes Eating). It helps the pilot decide whether he is fit to fly.",
+      "source": "FAA PHAK, ch. 2 'Aeronautical Decision-Making'"
+    },
+    {
+      "question": "Which statement is the antidote to the hazardous attitude \"invulnerability\"?",
+      "options": [
+        "\"Follow the rules – they are usually right.\"",
+        "\"Not so fast – think first.\"",
+        "\"Taking chances is foolish.\"",
+        "\"It could happen to me.\""
+      ],
+      "correctIndex": 3,
+      "explanation": "The five hazardous attitudes and antidotes: anti-authority → 'Follow the rules'; impulsivity → 'Not so fast, think first'; invulnerability → 'It could happen to me'; macho → 'Taking chances is foolish'; resignation → 'I'm not helpless'.",
+      "source": "FAA PHAK, ch. 2, Figure 'Hazardous attitudes and antidotes'"
+    },
+    {
+      "question": "Noise-induced hearing loss typically affects first...",
+      "options": [
+        "the high frequencies, around 4000 Hz",
+        "the low frequencies, below 250 Hz",
+        "all frequencies equally",
+        "only frequencies used for radio communication (118–137 MHz)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prolonged exposure to high noise levels damages the hair cells of the inner ear; the first loss usually appears around 4000 Hz (high frequencies), often unnoticed at first. Wearing good headsets reduces the risk.",
+      "source": "EASA PPL syllabus (AMC1 FCL.210) – hearing; standard aviation medicine texts"
+    },
+    {
+      "question": "A passenger shows signs of hyperventilation (tingling, dizziness, rapid breathing) without being hypoxic. What is an appropriate countermeasure?",
+      "options": [
+        "Increase the breathing rate",
+        "Consciously slow down the rate and depth of breathing, e.g. by talking",
+        "Climb to a higher altitude",
+        "Give the passenger alcohol to relax"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hyperventilation removes too much CO2 from the blood. The cure is to slow the breathing rate (talking, breathing into a bag). If hypoxia cannot be excluded, use oxygen or descend first.",
+      "source": "FAA PHAK, ch. 17 'Hyperventilation'"
+    },
+    {
+      "question": "Why is carbon monoxide so dangerous to pilots?",
+      "options": [
+        "It has a strong smell that causes nausea",
+        "It only affects passengers in the rear seats",
+        "It binds to haemoglobin roughly 200 times more readily than oxygen and is colourless and odourless",
+        "It increases the oxygen saturation of the blood"
+      ],
+      "correctIndex": 2,
+      "explanation": "CO from a defective exhaust/heater muff is colourless and odourless and binds to haemoglobin much more readily than oxygen, causing anaemic hypoxia. If suspected: cabin heat OFF, fresh air ON, land as soon as possible.",
+      "source": "FAA PHAK, ch. 17 'Carbon monoxide poisoning'"
+    },
+    {
+      "question": "Which kind of over-the-counter medication commonly causes drowsiness and should not be taken before flying without consulting an aero-medical examiner?",
+      "options": [
+        "Antihistamines (e.g. hay fever / cold medicines)",
+        "Vitamin C",
+        "Saline nasal spray",
+        "Mineral water"
+      ],
+      "correctIndex": 0,
+      "explanation": "Many antihistamines and cold remedies cause drowsiness and reduced alertness. Pilots should consult an AME before flying under any medication.",
+      "source": "FAA PHAK, ch. 17 'Medication'; EASA PPL syllabus – self-medication"
+    },
+    {
+      "question": "What are the three levels of situational awareness according to Endsley's model?",
+      "options": [
+        "Planning, execution, debriefing",
+        "Perception of elements, comprehension of the situation, projection of future status",
+        "Aviate, navigate, communicate",
+        "Detect, decide, do"
+      ],
+      "correctIndex": 1,
+      "explanation": "Situational awareness: level 1 – perceiving the relevant elements; level 2 – understanding their meaning; level 3 – projecting their status into the near future.",
+      "source": "Endsley (1995); EASA PPL syllabus – situational awareness"
+    },
+    {
+      "question": "In the DECIDE model of aeronautical decision-making, what does the first 'D' stand for?",
+      "options": [
+        "Decide",
+        "Delegate",
+        "Detect – recognise that a change has occurred",
+        "Descend"
+      ],
+      "correctIndex": 2,
+      "explanation": "DECIDE: Detect the change, Estimate the need to react, Choose a desirable outcome, Identify solutions, Do the necessary action, Evaluate the effect.",
+      "source": "FAA PHAK, ch. 2 'DECIDE model'"
+    },
+    {
+      "question": "In threat and error management (TEM), what is a 'threat'?",
+      "options": [
+        "An event or condition outside the pilot's influence that increases operational complexity, e.g. adverse weather or a busy airspace",
+        "Any mistake made by the pilot",
+        "An undesired aircraft state",
+        "A violation of the rules"
+      ],
+      "correctIndex": 0,
+      "explanation": "Threats are external events or errors that occur beyond the influence of the flight crew but must be managed (weather, terrain, ATC, technical issues). Errors are actions or inactions of the crew; undesired aircraft states result from mismanaged threats/errors.",
+      "source": "ICAO Doc 9683 / ICAO TEM model; SKYbrary 'Threat and Error Management'"
+    },
+    {
+      "question": "At which time of day is human performance (alertness) usually at its lowest because of the circadian rhythm?",
+      "options": [
+        "Around 10:00–12:00",
+        "Around 15:00–17:00",
+        "Around 19:00–21:00",
+        "Around 02:00–06:00"
+      ],
+      "correctIndex": 3,
+      "explanation": "The 'window of circadian low' typically lies between about 02:00 and 06:00 body time, when body temperature and alertness are lowest. A smaller dip occurs in the early afternoon.",
+      "source": "EASA/ICAO fatigue management guidance (ICAO Doc 9966)"
+    },
+    {
+      "question": "What is the best way to counter spatial disorientation when visual references are lost (e.g. inadvertent entry into cloud)?",
+      "options": [
+        "Trust the vestibular sensations",
+        "Make quick head movements to re-orientate",
+        "Believe and fly by the flight instruments",
+        "Close the eyes for a few seconds"
+      ],
+      "correctIndex": 2,
+      "explanation": "Without visual references the vestibular system gives false sensations. The pilot must rely on and cross-check the flight instruments (attitude indicator, turn coordinator) and, as a VFR pilot, carry out a gentle 180° turn to get back into VMC.",
+      "source": "FAA PHAK, ch. 17 'Spatial disorientation'"
+    }
+  ],
+  "meteorology": [
+    {
+      "question": "Which conditions must all be met for 'CAVOK' to be reported?",
+      "options": [
+        "Visibility 5 km or more, no cloud below 1500 ft, no precipitation",
+        "Visibility 10 km or more, no cloud below 5000 ft or below the highest minimum sector altitude (whichever is greater), no CB or TCU, no significant weather",
+        "Visibility 8 km or more and no cloud below 3000 ft",
+        "Visibility 10 km or more and no cloud at all"
+      ],
+      "correctIndex": 1,
+      "explanation": "CAVOK replaces visibility, RVR, present weather and cloud groups when: visibility ≥ 10 km (lowest visibility not reported), no cloud of operational significance (none below 1500 m/5000 ft or the highest MSA, whichever is greater, and no CB/TCU) and no weather of significance to aviation.",
+      "source": "ICAO Annex 3; EASA Part-MET MET.TR.205"
+    },
+    {
+      "question": "A METAR contains the group 'VV002'. What does it mean?",
+      "options": [
+        "Visibility 200 m",
+        "Variable wind of 2 kt",
+        "Sky obscured, vertical visibility 200 ft",
+        "Two cloud layers"
+      ],
+      "correctIndex": 2,
+      "explanation": "VV is reported when the sky is obscured (e.g. by fog) and the cloud base cannot be assessed; the three digits give the vertical visibility in hundreds of feet: VV002 = 200 ft.",
+      "source": "ICAO Annex 3, Appendix 3 (METAR code form)"
+    },
+    {
+      "question": "What does the change group 'TEMPO' in a TAF mean?",
+      "options": [
+        "Temporary fluctuations, each lasting less than 1 hour and in total less than half of the indicated period",
+        "A permanent change expected at an unspecified time in the period",
+        "A forecast probability of 30 %",
+        "The forecast is temporarily not available"
+      ],
+      "correctIndex": 0,
+      "explanation": "TEMPO describes temporary fluctuations which are expected to last less than one hour in each instance and, in the aggregate, cover less than half of the indicated period. BECMG describes a lasting change during the period; PROB30/40 gives a probability.",
+      "source": "ICAO Annex 3, Appendix 5 (TAF change groups)"
+    },
+    {
+      "question": "What does 'BECMG 1214' in a TAF indicate?",
+      "options": [
+        "Temporary changes between 12 and 14 UTC",
+        "A permanent change of conditions expected at a time between 1200 and 1400 UTC",
+        "The TAF becomes valid at 1214 UTC",
+        "A 40 % probability of change between 12 and 14 UTC"
+      ],
+      "correctIndex": 1,
+      "explanation": "BECMG indicates conditions expected to change (regularly or irregularly) to the new values at an unspecified time within the period – here between 1200 and 1400 UTC; the new conditions then persist.",
+      "source": "ICAO Annex 3, Appendix 5"
+    },
+    {
+      "question": "What is meant by 'NOSIG' at the end of a METAR?",
+      "options": [
+        "No significant weather is currently observed",
+        "The station is not staffed",
+        "No signal from the automatic sensors",
+        "No significant change is expected during the next 2 hours"
+      ],
+      "correctIndex": 3,
+      "explanation": "NOSIG is a trend forecast meaning that no significant change is expected within the 2 hours following the observation.",
+      "source": "ICAO Annex 3, Appendix 3 (trend forecast)"
+    },
+    {
+      "question": "In a METAR, what is the difference between 'BR' and 'FG'?",
+      "options": [
+        "FG is reported when the visibility is less than 1000 m; BR (mist) when it is between 1000 m and 5000 m",
+        "BR is reported below 1000 m, FG above 1000 m",
+        "BR means haze caused by dust, FG means smoke",
+        "There is no difference, both mean fog"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fog (FG) is reported when visibility is reduced below 1000 m by water droplets; mist (BR) when visibility is from 1000 m to 5000 m. Haze (HZ) is caused by dry particles.",
+      "source": "ICAO Annex 3, Appendix 3; WMO Manual on Codes"
+    },
+    {
+      "question": "The METAR wind group reads '27015G28KT'. What does it mean?",
+      "options": [
+        "Wind from 270° true at 15 kt, varying in direction by 28°",
+        "Wind from 270° true at 15 kt with gusts up to 28 kt",
+        "Wind blowing towards 270° at 15 to 28 kt",
+        "Wind from 270° magnetic at 28 kt with lulls to 15 kt"
+      ],
+      "correctIndex": 1,
+      "explanation": "METAR wind is given in degrees true (direction FROM which the wind blows), mean speed, then G followed by the maximum gust. Wind reported by the tower/ATIS for take-off and landing is in degrees magnetic.",
+      "source": "ICAO Annex 3, Appendix 3"
+    },
+    {
+      "question": "A METAR contains 'M03/M07'. What does it mean?",
+      "options": [
+        "Visibility 3 km in mist, 7 km elsewhere",
+        "QNH 1003, QFE 1007",
+        "Temperature −3 °C, dew point −7 °C",
+        "Temperature 3 °C, dew point 7 °C"
+      ],
+      "correctIndex": 2,
+      "explanation": "The temperature/dew point group gives whole degrees Celsius; 'M' means minus. Spread here is 4 °C.",
+      "source": "ICAO Annex 3, Appendix 3"
+    },
+    {
+      "question": "What does the code 'R27/0600' in a METAR indicate?",
+      "options": [
+        "Runway 27 closed for 600 m",
+        "Runway visual range on runway 27 is 600 m",
+        "Runway 27 contaminated for 600 m",
+        "Runway 27 in use until 06:00 UTC"
+      ],
+      "correctIndex": 1,
+      "explanation": "The group R(runway)/(value) reports the runway visual range (RVR) in metres for the given runway; it is reported when visibility or RVR is below 1500 m.",
+      "source": "ICAO Annex 3, Appendix 3 (RVR)"
+    },
+    {
+      "question": "How does a sea breeze develop on a sunny day?",
+      "options": [
+        "The sea heats faster than the land, so air flows from the land to the sea",
+        "It is caused by the Coriolis force near the coast",
+        "It only develops at night",
+        "The land heats faster than the sea; the rising air over land is replaced by air flowing from the sea to the land"
+      ],
+      "correctIndex": 3,
+      "explanation": "By day the land surface warms more quickly than the water; air rises over land and a surface flow from sea to land (sea breeze) develops. At night the land cools faster, producing a land breeze from land to sea.",
+      "source": "EASA PPL syllabus (AMC1 FCL.210) – local winds; UK Met Office"
+    },
+    {
+      "question": "In the northern hemisphere, a pilot stands with his back to the wind. Where is the low pressure (Buys Ballot's law)?",
+      "options": [
+        "On his left",
+        "On his right",
+        "In front of him",
+        "Behind him"
+      ],
+      "correctIndex": 0,
+      "explanation": "Buys Ballot's law (northern hemisphere): with your back to the wind, low pressure is on your left. In the southern hemisphere it is on the right.",
+      "source": "EASA PPL syllabus – wind and pressure systems"
+    },
+    {
+      "question": "In the northern hemisphere, how does the wind direction normally change when climbing from the surface out of the friction layer?",
+      "options": [
+        "It backs (turns anticlockwise) and decreases",
+        "It veers (turns clockwise) and increases",
+        "It stays constant",
+        "It reverses by 180°"
+      ],
+      "correctIndex": 1,
+      "explanation": "Surface friction slows the wind and turns it towards low pressure. Above the friction layer (approx. 1000–2000 ft) the wind is stronger and blows almost parallel to the isobars, so in the northern hemisphere it veers with height.",
+      "source": "EASA PPL syllabus – wind; UK Met Office aviation guidance"
+    },
+    {
+      "question": "The surface temperature is +18 °C and the dew point +10 °C. Approximately at what height above ground will cumulus clouds form (rule of thumb)?",
+      "options": [
+        "Approx. 1000 ft",
+        "Approx. 1800 ft",
+        "Approx. 3200 ft",
+        "Approx. 8000 ft"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rule of thumb: cloud base (ft) ≈ spread (°C) × 400 ft (≈ 125 m per °C). Spread = 18 − 10 = 8 °C → 8 × 400 = 3200 ft.",
+      "source": "Standard rule of thumb (dry adiabatic vs. dew point lapse rate); FAA Aviation Weather Handbook"
+    },
+    {
+      "question": "Under which condition does freezing rain typically occur?",
+      "options": [
+        "Rain falls from a warm layer aloft into a layer of air with temperatures below 0 °C near the ground",
+        "Snow falls through a layer of warm air",
+        "It only occurs in cumulonimbus clouds in summer",
+        "Rain falls on a runway warmer than 0 °C"
+      ],
+      "correctIndex": 0,
+      "explanation": "Freezing rain needs a temperature inversion: rain from a warm layer aloft (often ahead of a warm front) falls into sub-zero air and becomes supercooled; it freezes on impact and produces severe clear ice.",
+      "source": "FAA Aviation Weather Handbook (FAA-H-8083-28), icing"
+    },
+    {
+      "question": "What is 'hoar frost' on an aircraft?",
+      "options": [
+        "Clear ice formed by large supercooled droplets",
+        "Rime ice formed in clouds",
+        "Ice formed from freezing rain",
+        "A white crystalline deposit formed by direct deposition of water vapour on surfaces cooled below 0 °C"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hoar frost forms when water vapour turns directly into ice on surfaces that are below freezing (e.g. an aircraft parked outside on a clear night, or a cold aircraft descending into warm moist air). It must be removed before flight because it disturbs the airflow over the wings.",
+      "source": "FAA Aviation Weather Handbook; EASA PPL syllabus – icing"
+    },
+    {
+      "question": "What is a typical horizontal extent and duration of a microburst?",
+      "options": [
+        "Up to about 4 km diameter, usually lasting 5–15 minutes",
+        "Up to 50 km diameter, lasting several hours",
+        "Less than 100 m, lasting a few seconds",
+        "About 20 km, lasting a whole afternoon"
+      ],
+      "correctIndex": 0,
+      "explanation": "A microburst is a small-scale intense downdraft (diameter usually less than 4 km) which spreads out at the ground; it typically lasts 5 to 15 minutes, with the strongest winds for only a few minutes.",
+      "source": "FAA PHAK, ch. 12 'Wind shear / microbursts'"
+    },
+    {
+      "question": "What is a GAMET?",
+      "options": [
+        "A forecast for one aerodrome valid 24–30 hours",
+        "A routine aerodrome weather report",
+        "An area forecast in abbreviated plain language for low-level flights",
+        "A warning of volcanic ash"
+      ],
+      "correctIndex": 2,
+      "explanation": "A GAMET is an area forecast in abbreviated plain language for low-level flights (normally up to FL 100, or FL 150 in mountainous areas) for a flight information region or a sub-area.",
+      "source": "ICAO Annex 3, Chapter 6; EASA Part-MET"
+    },
+    {
+      "question": "What is an AIRMET?",
+      "options": [
+        "Information about en-route weather phenomena that may affect the safety of low-level aircraft operations and was not already included in the low-level area forecast",
+        "A meteorological report from an aircraft in flight",
+        "A warning only for airline traffic above FL 245",
+        "An hourly aerodrome report"
+      ],
+      "correctIndex": 0,
+      "explanation": "AIRMET information is issued by a meteorological watch office for phenomena hazardous to low-level flights (e.g. widespread reduced visibility, moderate icing, moderate turbulence, isolated CB) not already covered by the GAMET/area forecast. SIGMET covers more severe phenomena for all aircraft.",
+      "source": "ICAO Annex 3, Chapter 7"
+    },
+    {
+      "question": "What is the ISA temperature at 5000 ft pressure altitude?",
+      "options": [
+        "+15 °C",
+        "+10 °C",
+        "0 °C",
+        "+5 °C"
+      ],
+      "correctIndex": 3,
+      "explanation": "ISA: +15 °C at MSL, decreasing by about 2 °C per 1000 ft (6.5 °C per km) up to 11 km. At 5000 ft: 15 − 5 × 2 = +5 °C.",
+      "source": "ICAO Standard Atmosphere (Doc 7488)"
+    },
+    {
+      "question": "According to the WMO definition, what minimum wind speed is required for a band of strong wind to be called a jet stream?",
+      "options": [
+        "30 kt",
+        "60 kt",
+        "100 kt",
+        "150 kt"
+      ],
+      "correctIndex": 1,
+      "explanation": "A jet stream is a strong, narrow current near the tropopause with a speed of at least 30 m/s (about 60 kt), concentrated along a quasi-horizontal axis with strong vertical and lateral wind shear.",
+      "source": "WMO definition of the jet stream; EASA PPL syllabus – upper winds"
+    },
+    {
+      "question": "With which cloud type is hail most commonly associated?",
+      "options": [
+        "Nimbostratus",
+        "Altostratus",
+        "Cumulonimbus",
+        "Stratus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hail forms in cumulonimbus clouds with very strong updrafts which carry ice particles repeatedly through regions of supercooled water. Hail can be encountered even in clear air below the anvil.",
+      "source": "FAA Aviation Weather Handbook – thunderstorms"
+    },
+    {
+      "question": "How does radiation fog usually dissipate?",
+      "options": [
+        "By further cooling at night",
+        "By the arrival of colder air",
+        "By a decrease of wind to calm",
+        "By heating of the ground after sunrise and/or an increase of the wind"
+      ],
+      "correctIndex": 3,
+      "explanation": "Radiation fog forms on clear, calm nights when the ground cools. After sunrise solar heating warms the ground and the fog lifts or evaporates; stronger wind mixes the layer and can lift it into low stratus.",
+      "source": "EASA PPL syllabus – fog; UK Met Office"
+    }
+  ],
+  "communication": [
+    {
+      "question": "How is the digit '9' pronounced in radiotelephony?",
+      "options": [
+        "NINE",
+        "NIN-er",
+        "NEIN",
+        "NINA"
+      ],
+      "correctIndex": 1,
+      "explanation": "ICAO number pronunciation: 3 = TREE, 4 = FOW-er, 5 = FIFE, 9 = NIN-er (to avoid confusion with the German 'nein').",
+      "source": "ICAO Annex 10 Vol. II, 5.2.1.4.3; ICAO Doc 9432"
+    },
+    {
+      "question": "Which is the correct spelling of the letters 'Q', 'X' and 'J' in the ICAO phonetic alphabet?",
+      "options": [
+        "QUEEN – X-RAY – JULIET",
+        "QUEBEC – XRAY – JOHNNY",
+        "QUEBEC – X-RAY – JULIETT",
+        "QUEBEC – EXTRA – JULIETT"
+      ],
+      "correctIndex": 2,
+      "explanation": "ICAO spelling alphabet: ... P PAPA, Q QUEBEC, R ROMEO, ... J JULIETT (with two Ts), ... X X-RAY, Y YANKEE, Z ZULU.",
+      "source": "ICAO Annex 10 Vol. II, Appendix (spelling alphabet)"
+    },
+    {
+      "question": "What does the word 'WILCO' mean?",
+      "options": [
+        "I have received all of your last transmission",
+        "I understand your message and will comply with it",
+        "Permission for proposed action granted",
+        "Wait and I will call you"
+      ],
+      "correctIndex": 1,
+      "explanation": "WILCO (abbreviation of 'will comply') = 'I understand your message and will comply with it'. ROGER only means 'I have received all of your last transmission'.",
+      "source": "SERA Appendix / ICAO Doc 9432 – standard words and phrases"
+    },
+    {
+      "question": "What does the phrase 'STANDBY' mean?",
+      "options": [
+        "Wait and I will call you",
+        "Set the transponder to standby",
+        "Proceed with your message",
+        "Hold your position on the ground"
+      ],
+      "correctIndex": 0,
+      "explanation": "STANDBY = 'Wait and I will call you'. The station must not assume any clearance has been given. (Transponder standby is instructed with 'SQUAWK STANDBY'.)",
+      "source": "ICAO Doc 9432 – standard words and phrases"
+    },
+    {
+      "question": "What does the word 'UNABLE' mean?",
+      "options": [
+        "I cannot hear you",
+        "The frequency is busy",
+        "I cannot comply with your request, instruction or clearance",
+        "My radio is unserviceable"
+      ],
+      "correctIndex": 2,
+      "explanation": "UNABLE = 'I cannot comply with your request, instruction or clearance'. It is normally followed by the reason.",
+      "source": "ICAO Doc 9432; SERA.14001 phraseology"
+    },
+    {
+      "question": "What does 'SAY AGAIN' mean?",
+      "options": [
+        "Repeat all, or the following part, of your last transmission",
+        "Read back the clearance",
+        "Speak more slowly",
+        "Report your position again later"
+      ],
+      "correctIndex": 0,
+      "explanation": "SAY AGAIN = 'Repeat all, or the following part, of your last transmission'. To ask for slower speech use 'SPEAK SLOWER'.",
+      "source": "ICAO Doc 9432 – standard words and phrases"
+    },
+    {
+      "question": "Which of the following ATC instructions must always be read back?",
+      "options": [
+        "Surface wind and traffic information",
+        "Weather information and cloud base",
+        "Runway in use, altimeter setting, SSR code, level, heading and speed instructions",
+        "Position of other traffic and the ATIS letter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mandatory read-back items include ATC route clearances; clearances to enter, land on, take off from, hold short of, cross or backtrack on a runway; runway in use, altimeter settings, SSR codes, level, heading and speed instructions and transition levels.",
+      "source": "SERA.8015(e); SKYbrary 'Read-back or hear-back'"
+    },
+    {
+      "question": "ATC: 'D-EZF, behind the landing Airbus A320, line up runway 27 behind.' What is the correct read-back?",
+      "options": [
+        "Lining up runway 27, D-EZF",
+        "Behind the landing Airbus A320, line up runway 27 behind, D-EZF",
+        "Roger, D-EZF",
+        "Wilco, behind the Airbus, D-EZF"
+      ],
+      "correctIndex": 1,
+      "explanation": "A conditional clearance must be read back in full, including the condition and the identification of the traffic, so that the controller can verify the correct aircraft has been identified.",
+      "source": "SERA.8015 / ICAO Doc 4444, conditional clearances; ICAO Doc 9432"
+    },
+    {
+      "question": "ATC instructs: 'D-EZF, line up and wait runway 27.' What does this mean?",
+      "options": [
+        "You are cleared for take-off",
+        "Hold short of runway 27",
+        "Taxi to the holding point and wait",
+        "Enter runway 27, line up and wait for the take-off clearance"
+      ],
+      "correctIndex": 3,
+      "explanation": "LINE UP AND WAIT means to enter the runway, line up in take-off position and wait – it is NOT a take-off clearance. The read-back must include the runway designator.",
+      "source": "ICAO Doc 9432; SERA.14001 phraseology"
+    },
+    {
+      "question": "What should a pilot do before pressing the transmit button?",
+      "options": [
+        "Listen out on the frequency to make sure that it is not in use",
+        "Always transmit 'radio check' first",
+        "Switch the transponder to standby",
+        "Start speaking immediately to save time"
+      ],
+      "correctIndex": 0,
+      "explanation": "Good transmitting technique: listen out before transmitting to avoid interfering with an ongoing exchange, think about what to say, then speak clearly at an even rate and normal volume.",
+      "source": "ICAO Annex 10 Vol. II, 5.2.1.5 (transmitting technique)"
+    },
+    {
+      "question": "An aircraft flies at 3600 ft above a VHF ground station located at sea level. What is the approximate maximum line-of-sight range?",
+      "options": [
+        "Approx. 36 NM",
+        "Approx. 120 NM",
+        "Approx. 74 NM",
+        "Approx. 220 NM"
+      ],
+      "correctIndex": 2,
+      "explanation": "VHF range ≈ 1.23 × √(height in ft) NM (for a station at sea level). √3600 = 60 → 1.23 × 60 ≈ 74 NM. Terrain and transmitter power can reduce the actual range.",
+      "source": "ICAO Handbook on Radio Frequency Spectrum Requirements – radio horizon formula"
+    },
+    {
+      "question": "What does the instruction 'SQUAWK IDENT' require the pilot to do?",
+      "options": [
+        "Set code 7000",
+        "Report the aircraft registration",
+        "Switch the transponder to Mode C",
+        "Operate the IDENT (SPI) feature of the transponder"
+      ],
+      "correctIndex": 3,
+      "explanation": "SQUAWK IDENT = activate the special position identification (SPI) feature, which highlights the aircraft's return on the radar screen. The current code is retained.",
+      "source": "ICAO Doc 4444, SSR phraseology; ICAO Doc 9432"
+    },
+    {
+      "question": "How is an altitude of 10 000 ft transmitted?",
+      "options": [
+        "TEN THOUSAND",
+        "ONE ZERO THOUSAND",
+        "ONE THOUSAND ZERO",
+        "ONE ZERO ZERO ZERO ZERO"
+      ],
+      "correctIndex": 1,
+      "explanation": "Numbers containing whole thousands are transmitted by pronouncing each digit of the thousands followed by THOUSAND: 10 000 = ONE ZERO THOUSAND; 11 000 = ONE ONE THOUSAND; 2500 = TWO THOUSAND FIVE HUNDRED.",
+      "source": "ICAO Annex 10 Vol. II, 5.2.1.4"
+    },
+    {
+      "question": "What is the difference between 'CONTACT' and 'MONITOR' in an ATC instruction?",
+      "options": [
+        "CONTACT = establish communications with the unit; MONITOR = listen out on the frequency without calling",
+        "There is no difference",
+        "MONITOR = establish communications; CONTACT = listen only",
+        "CONTACT is only used on the ground"
+      ],
+      "correctIndex": 0,
+      "explanation": "CONTACT means 'establish communications with...'; MONITOR means 'listen out on (frequency)' – the pilot does not call unless needed.",
+      "source": "ICAO Doc 9432 – standard words and phrases"
+    },
+    {
+      "question": "ATC: 'D-EZF, hold short of runway 27.' What is the correct reply?",
+      "options": [
+        "Roger, D-EZF",
+        "Wilco, D-EZF",
+        "Holding short runway 27, D-EZF",
+        "Hold short, D-EZF"
+      ],
+      "correctIndex": 2,
+      "explanation": "Instructions to hold short of a runway must be read back, including the runway designator and the call sign.",
+      "source": "SERA.8015(e); ICAO Doc 9432"
+    },
+    {
+      "question": "How is the QNH 1003 hPa correctly transmitted?",
+      "options": [
+        "QNH ten zero three",
+        "QNH one thousand three",
+        "QNH one zero zero three",
+        "QNH one double zero three"
+      ],
+      "correctIndex": 2,
+      "explanation": "Altimeter settings are transmitted digit by digit: QNH ONE ZERO ZERO TREE (hPa may be added). Pressures below 1000 hPa, e.g. 998: NIN-er NIN-er AIT.",
+      "source": "ICAO Annex 10 Vol. II, 5.2.1.4; ICAO Doc 9432"
+    },
+    {
+      "question": "What does 'SQUAWK STANDBY' mean?",
+      "options": [
+        "Wait for a new transponder code",
+        "Select code 2000",
+        "Switch the transponder to standby",
+        "Switch the transponder off completely"
+      ],
+      "correctIndex": 2,
+      "explanation": "SQUAWK STANDBY instructs the pilot to set the transponder to the standby position; the code is retained and the transponder can be quickly reactivated with 'SQUAWK NORMAL'.",
+      "source": "ICAO Doc 4444, SSR phraseology"
+    }
+  ],
+  "pof": [
+    {
+      "question": "What is the load factor in a coordinated level turn with 60° of bank?",
+      "options": [
+        "1.4",
+        "1.15",
+        "3.0",
+        "2.0"
+      ],
+      "correctIndex": 3,
+      "explanation": "In a level turn n = 1 / cos(bank angle). For 60°: 1 / 0.5 = 2 g. At 45° bank the load factor is about 1.41 g.",
+      "source": "FAA PHAK, ch. 5 'Load factors'"
+    },
+    {
+      "question": "By approximately how much does the stall speed increase in a level 60° banked turn compared with straight and level flight?",
+      "options": [
+        "About 41 %",
+        "About 10 %",
+        "About 100 %",
+        "It does not change"
+      ],
+      "correctIndex": 0,
+      "explanation": "Stall speed increases with the square root of the load factor. With n = 2 at 60° bank: √2 ≈ 1.41, i.e. about 41 % higher. Example: Vs 50 kt → about 71 kt.",
+      "source": "FAA PHAK, ch. 5 'Load factors and stalling speeds'"
+    },
+    {
+      "question": "A glider or engine-out aeroplane flies at its best glide speed. How does a higher mass affect the glide in still air?",
+      "options": [
+        "The glide distance decreases",
+        "The glide distance remains the same, but the best glide speed is higher and the descent is faster",
+        "The glide distance increases",
+        "The glide angle becomes steeper and the speed lower"
+      ],
+      "correctIndex": 1,
+      "explanation": "The glide angle depends only on the lift/drag ratio, which is not changed by mass. A heavier aircraft must fly faster to obtain the best L/D, so it covers the same distance in still air but in less time (higher rate of descent).",
+      "source": "FAA PHAK, ch. 5; EASA PPL syllabus – gliding flight"
+    },
+    {
+      "question": "An aeroplane has a glide ratio of 1:10 and suffers an engine failure at 3000 ft AGL. Approximately how far can it glide in still air?",
+      "options": [
+        "About 1 NM",
+        "About 3 NM",
+        "About 5 NM",
+        "About 10 NM"
+      ],
+      "correctIndex": 2,
+      "explanation": "Distance = height × glide ratio = 3000 ft × 10 = 30 000 ft ≈ 9.1 km ≈ 4.9 NM (1 NM ≈ 6076 ft).",
+      "source": "Calculation – glide ratio definition (FAA PHAK, ch. 5)"
+    },
+    {
+      "question": "What is the effect of a headwind on the glide of an aeroplane?",
+      "options": [
+        "The glide distance over the ground decreases",
+        "The glide distance over the ground increases",
+        "Only the rate of descent increases",
+        "There is no effect"
+      ],
+      "correctIndex": 0,
+      "explanation": "A headwind reduces the groundspeed while the rate of descent stays the same, so the distance covered over the ground is reduced. A slightly higher speed than best glide is recommended in a headwind.",
+      "source": "FAA Airplane Flying Handbook, ch. 'Emergency procedures – gliding'"
+    },
+    {
+      "question": "How does the manoeuvring speed (VA) change when the aircraft mass decreases?",
+      "options": [
+        "It increases",
+        "It remains constant",
+        "It decreases",
+        "It doubles"
+      ],
+      "correctIndex": 2,
+      "explanation": "VA is the speed at which full, abrupt control deflection will stall the wing before the limit load factor is exceeded. A lighter aircraft reaches the limit load at a lower speed, so VA decreases with decreasing mass (approx. with √(mass ratio)).",
+      "source": "FAA PHAK, ch. 5 'Design maneuvering speed'"
+    },
+    {
+      "question": "What are the limit load factors of a normal category aeroplane (CS-23 / FAR 23)?",
+      "options": [
+        "+2.5 g / −1.0 g",
+        "+3.8 g / −1.52 g",
+        "+4.4 g / −1.76 g",
+        "+6.0 g / −3.0 g"
+      ],
+      "correctIndex": 1,
+      "explanation": "Normal category: +3.8 / −1.52 g; utility category: +4.4 / −1.76 g; acrobatic category: +6.0 / −3.0 g.",
+      "source": "FAA PHAK, ch. 5 'Load factors in airplane design'; CS-23"
+    },
+    {
+      "question": "For a propeller rotating clockwise as seen from the cockpit, which way does the asymmetric blade effect (P-factor) yaw the aeroplane during a climb at high angle of attack and high power?",
+      "options": [
+        "To the right",
+        "Nose down",
+        "No yaw, only roll",
+        "To the left"
+      ],
+      "correctIndex": 3,
+      "explanation": "At high angle of attack the descending (right) blade has a higher angle of attack and produces more thrust than the ascending blade; the thrust centre moves to the right and yaws the nose to the left. Right rudder is needed in the climb.",
+      "source": "FAA PHAK, ch. 5 'Left-turning tendencies – P-factor'"
+    },
+    {
+      "question": "What causes adverse yaw when rolling into a turn?",
+      "options": [
+        "The higher induced drag of the wing with the down-going aileron",
+        "The lower lift of the inner wing",
+        "Propeller torque",
+        "The rudder being deflected into the turn"
+      ],
+      "correctIndex": 0,
+      "explanation": "The aileron deflected downward increases lift and therefore induced drag on the rising (outer) wing, yawing the nose away from the turn. It is compensated with coordinated rudder, differential or Frise ailerons.",
+      "source": "FAA PHAK, ch. 6 'Adverse yaw'"
+    },
+    {
+      "question": "Unless the aircraft flight manual specifies otherwise, what is the standard spin recovery technique (PARE)?",
+      "options": [
+        "Full power, ailerons into the spin, elevator up",
+        "Power idle, ailerons neutral, full opposite rudder, elevator forward until rotation stops",
+        "Power idle, rudder in the direction of rotation, elevator fully back",
+        "Flaps down, power full, ailerons against the spin"
+      ],
+      "correctIndex": 1,
+      "explanation": "PARE: Power to idle, Ailerons neutral, Rudder full opposite to the rotation, Elevator briskly forward to break the stall. When rotation stops: rudder neutral and recover smoothly from the dive. Always follow the AFM/POH procedure for the type.",
+      "source": "FAA Airplane Flying Handbook, ch. 'Spins'"
+    },
+    {
+      "question": "What is the purpose of vortex generators on a wing?",
+      "options": [
+        "To reduce induced drag at the wing tip",
+        "To increase the wing area",
+        "To energise the boundary layer and delay flow separation",
+        "To reduce the stall speed by increasing the camber"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vortex generators create small vortices which mix high-energy air from outside the boundary layer into it. The energised boundary layer stays attached longer, delaying separation and improving control at high angles of attack.",
+      "source": "EASA PPL syllabus – boundary layer; NASA Glenn Research Center"
+    },
+    {
+      "question": "At a constant bank angle in a level turn, the true airspeed is reduced. What happens to the rate and radius of turn?",
+      "options": [
+        "Rate of turn increases, radius decreases",
+        "Rate of turn decreases, radius increases",
+        "Both remain the same",
+        "Both increase"
+      ],
+      "correctIndex": 0,
+      "explanation": "For a given bank angle, radius ∝ V² and rate of turn ∝ 1/V. A slower aircraft at the same bank turns tighter and faster.",
+      "source": "FAA PHAK, ch. 5 'Turns – rate and radius'"
+    },
+    {
+      "question": "Why does an aeroplane need more power to maintain altitude and speed in a steep level turn?",
+      "options": [
+        "Because parasite drag decreases in a turn",
+        "Because the propeller efficiency increases",
+        "Because the weight of the aircraft increases",
+        "Because more lift is needed, which requires a higher angle of attack and causes more induced drag"
+      ],
+      "correctIndex": 3,
+      "explanation": "In a banked turn only the vertical component of lift opposes weight, so total lift (and load factor) must increase. This requires a higher angle of attack, increasing induced drag – more power is needed to keep the speed.",
+      "source": "FAA PHAK, ch. 5 'Forces in turns'"
+    },
+    {
+      "question": "With increasing altitude and constant angle of attack, what must happen to the true airspeed to keep the lift constant?",
+      "options": [
+        "It must decrease",
+        "It must increase",
+        "It must remain constant",
+        "Lift does not depend on airspeed"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lift = CL × ½ρV² × S. At altitude the air density ρ is lower, so for the same CL (angle of attack) the TAS must be higher. The indicated airspeed, however, remains the same.",
+      "source": "FAA PHAK, ch. 4 'Lift equation'"
+    },
+    {
+      "question": "Which speed gives the maximum endurance (longest time aloft) for a piston-engine aeroplane?",
+      "options": [
+        "The speed for minimum power required (lower than the best range speed)",
+        "The speed for the best lift-to-drag ratio",
+        "VNO",
+        "The maximum cruise speed"
+      ],
+      "correctIndex": 0,
+      "explanation": "For a piston (propeller) aeroplane, maximum endurance is achieved at the speed for minimum power required, which is lower than the speed for minimum drag (best L/D), at which the maximum range is achieved.",
+      "source": "EASA PPL syllabus – performance; FAA PHAK, ch. 11"
+    },
+    {
+      "question": "The aircraft's centre of gravity is close to the aft limit. What is the effect on longitudinal stability and control?",
+      "options": [
+        "Stability increases and stick forces become heavier",
+        "There is no effect on stability",
+        "Stability decreases, control forces become lighter and stall/spin recovery may be more difficult",
+        "The stall speed increases significantly"
+      ],
+      "correctIndex": 2,
+      "explanation": "An aft CG reduces the moment arm to the tailplane, so the aeroplane is less stable and lighter on the controls; there is a risk of over-controlling and stall/spin recovery can be difficult or impossible beyond the aft limit. A forward CG increases stability and stall speed.",
+      "source": "FAA PHAK, ch. 10 'Weight and balance – effects of CG position'"
+    }
+  ],
+  "procedures": [
+    {
+      "question": "According to AMC1 NCO.OP.125(b), what final reserve fuel should be planned for an aeroplane flying VFR by day (not remaining in sight of the departure aerodrome)?",
+      "options": [
+        "10 minutes",
+        "45 minutes at holding speed",
+        "30 minutes at holding speed at 1500 ft above the destination",
+        "60 minutes at cruise power"
+      ],
+      "correctIndex": 2,
+      "explanation": "AMC1 NCO.OP.125(b): final reserve fuel for aeroplanes – 10 min for local VFR day flights remaining in sight of the aerodrome; 30 min at holding speed at 1500 ft above destination for VFR by day; 45 min for VFR by night and IFR.",
+      "source": "Part-NCO NCO.OP.125 and AMC1 NCO.OP.125(b) (EASA, Reg. (EU) 2021/1296)"
+    },
+    {
+      "question": "What final reserve fuel should be planned for an aeroplane flying VFR at night (AMC1 NCO.OP.125(b))?",
+      "options": [
+        "45 minutes at holding speed at 1500 ft above the destination",
+        "30 minutes",
+        "20 minutes",
+        "No reserve is required at night"
+      ],
+      "correctIndex": 0,
+      "explanation": "For VFR flights by night (and IFR), the final reserve fuel for aeroplanes should be enough for 45 minutes at holding speed at 1500 ft above the destination or destination alternate aerodrome.",
+      "source": "AMC1 NCO.OP.125(b)"
+    },
+    {
+      "question": "On which frequencies does a modern emergency locator transmitter (ELT) transmit?",
+      "options": [
+        "118.0 MHz and 136.975 MHz",
+        "121.5 MHz and 243 MHz only",
+        "7700 kHz",
+        "406 MHz (satellite alert) and 121.5 MHz (homing)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Modern ELTs transmit a digital 406 MHz signal detected by the COSPAS-SARSAT satellites (including the identity of the aircraft) and a 121.5 MHz homing signal used by search aircraft.",
+      "source": "COSPAS-SARSAT; ICAO Annex 6 / Annex 10 (ELT)"
+    },
+    {
+      "question": "A single-engine land aeroplane flies over water beyond gliding distance from land. Which equipment is required by Part-NCO?",
+      "options": [
+        "A life raft for all persons",
+        "A life-jacket for each person on board, stowed in a position easily accessible",
+        "Only an ELT",
+        "No additional equipment"
+      ],
+      "correctIndex": 1,
+      "explanation": "NCO.IDE.A.175: single-engine land aeroplanes flying over water beyond gliding distance from land shall carry a life-jacket for each person on board (or equivalent flotation device for persons younger than 24 months), easily accessible from the seat.",
+      "source": "Part-NCO NCO.IDE.A.175"
+    },
+    {
+      "question": "The engine fails at low height shortly after take-off. What is the generally recommended action?",
+      "options": [
+        "Turn back to the runway immediately",
+        "Try to restart the engine before lowering the nose",
+        "Lower the nose to maintain glide speed and land more or less straight ahead, making only small heading changes",
+        "Climb to gain height for a restart"
+      ],
+      "correctIndex": 2,
+      "explanation": "Immediately lower the nose to maintain a safe glide speed and land within a limited arc ahead (small turns only). Attempting to turn back at low height ('the impossible turn') frequently leads to a stall/spin accident.",
+      "source": "FAA Airplane Flying Handbook, ch. 'Emergency procedures – engine failure after take-off'"
+    },
+    {
+      "question": "Under the ICAO wake turbulence categories, an aircraft with a maximum certificated take-off mass of 7000 kg or less is classified as...",
+      "options": [
+        "Light (L)",
+        "Medium (M)",
+        "Small (S)",
+        "Heavy (H)"
+      ],
+      "correctIndex": 0,
+      "explanation": "ICAO WTC: Light ≤ 7000 kg; Medium > 7000 kg and < 136 000 kg; Heavy ≥ 136 000 kg; Super (J) for specific types such as the A380.",
+      "source": "ICAO Doc 4444; SKYbrary 'ICAO Wake Turbulence Category'"
+    },
+    {
+      "question": "What is the ICAO time-based wake turbulence separation for a LIGHT aircraft landing behind a MEDIUM or HEAVY aircraft?",
+      "options": [
+        "1 minute",
+        "2 minutes",
+        "5 minutes",
+        "3 minutes"
+      ],
+      "correctIndex": 3,
+      "explanation": "ICAO non-radar wake turbulence minima for arrivals: MEDIUM behind HEAVY – 2 min; LIGHT behind MEDIUM or HEAVY – 3 min (LIGHT behind SUPER – 4 min).",
+      "source": "ICAO Doc 4444, 5.8; SKYbrary 'Wake turbulence'"
+    },
+    {
+      "question": "A light aircraft departs after a large aircraft from the same runway. How can wake turbulence best be avoided?",
+      "options": [
+        "Lift off before the rotation point of the large aircraft and climb above its flight path, or wait at least the required time",
+        "Lift off well after the rotation point and stay below its flight path",
+        "Take off immediately with a tailwind",
+        "Fly exactly behind and at the same height"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wake vortices begin at rotation and sink behind the aircraft. The light aircraft should lift off before the point where the large aircraft rotated and climb above its flight path, or turn away from it; otherwise wait (normally 2–3 minutes).",
+      "source": "FAA AIM, ch. 7 'Wake turbulence'; FAA AC 90-23"
+    },
+    {
+      "question": "An aeroplane has to ditch in the sea with a significant swell and light wind. In which direction should it land?",
+      "options": [
+        "Into the face of the swell",
+        "Parallel to the swell, preferably along the crest",
+        "Downwind across the swell",
+        "Direction does not matter"
+      ],
+      "correctIndex": 1,
+      "explanation": "Landing into the face of a swell is like hitting a wall. With light wind, ditch parallel to the swells (on the crest or the back of a swell) at the lowest safe speed with a nose-up attitude.",
+      "source": "FAA Airplane Flying Handbook, ch. 'Ditching'"
+    },
+    {
+      "question": "What is the first action in the case of an engine fire in flight in a typical single-engine piston aeroplane?",
+      "options": [
+        "Open the cabin heat to remove smoke",
+        "Increase power to blow out the fire",
+        "Shut off the fuel supply to the engine (mixture idle cut-off, fuel selector OFF)",
+        "Switch on all electrical equipment"
+      ],
+      "correctIndex": 2,
+      "explanation": "Remove the fuel source first: mixture idle cut-off and fuel selector/shut-off valve OFF, then master switch OFF, cabin heat and air OFF, and carry out a forced landing. Follow the POH checklist of the type.",
+      "source": "Cessna 172S POH, Section 3 'Engine fire in flight'"
+    },
+    {
+      "question": "Unforecast airframe icing begins to accumulate during a VFR flight. What should the pilot do?",
+      "options": [
+        "Continue and monitor the ice build-up",
+        "Climb into the cloud to find warmer air",
+        "Reduce speed to near the stall to lower the drag",
+        "Leave the icing conditions as soon as possible (turn back or change level) and land if necessary"
+      ],
+      "correctIndex": 3,
+      "explanation": "Light aircraft without ice protection are not certified for flight into known icing. Ice increases drag and weight, decreases lift and raises the stall speed. Leave the conditions immediately, keep a higher approach speed and avoid flap changes if the tail may be iced.",
+      "source": "FAA Aviation Weather Handbook – icing; EASA GA safety leaflets"
+    },
+    {
+      "question": "Who is responsible for briefing passengers on emergency exits, seat belts and safety equipment before a non-commercial flight?",
+      "options": [
+        "The pilot-in-command",
+        "The aircraft owner",
+        "The flight school",
+        "Air traffic control"
+      ],
+      "correctIndex": 0,
+      "explanation": "NCO.OP.130: the pilot-in-command shall ensure that before or, where appropriate, during the flight, passengers are given a briefing on emergency exits, seat belts, safety equipment and other relevant items.",
+      "source": "Part-NCO NCO.OP.130"
+    },
+    {
+      "question": "The engine of a single-engine aeroplane fails in cruise. What should be the pilot's first action?",
+      "options": [
+        "Make a MAYDAY call",
+        "Establish the best glide speed and trim for it",
+        "Look for the cause of the failure",
+        "Lower the flaps fully"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aviate first: immediately establish and trim for best glide speed, then choose a landing field, attempt troubleshooting/restart if height permits, communicate (MAYDAY, 7700) and prepare for the forced landing.",
+      "source": "FAA Airplane Flying Handbook, ch. 'Emergency approaches and landings'"
+    },
+    {
+      "question": "Using the rule of thumb for dynamic hydroplaning speed (9 × √tyre pressure in psi), at what approximate speed may hydroplaning begin with a tyre pressure of 36 psi?",
+      "options": [
+        "About 36 kt",
+        "About 81 kt",
+        "About 54 kt",
+        "About 324 kt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Minimum dynamic hydroplaning speed ≈ 9 × √p (kt, p in psi). √36 = 6 → 9 × 6 = 54 kt. Once started, hydroplaning can continue to lower speeds.",
+      "source": "FAA PHAK, ch. 14 'Hydroplaning'"
+    }
+  ],
+  "planning": [
+    {
+      "question": "An aerodrome has an elevation of 1200 ft. The QNH is 1003 hPa. What is the pressure altitude? (Use 30 ft per hPa.)",
+      "options": [
+        "900 ft",
+        "1200 ft",
+        "1500 ft",
+        "1530 ft"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pressure altitude = elevation + (1013 − QNH) × 30 ft = 1200 + (10 × 30) = 1500 ft. With low pressure the pressure altitude is higher than the elevation.",
+      "source": "Calculation – ISA pressure lapse rate approx. 30 ft/hPa (ECQB convention)"
+    },
+    {
+      "question": "The pressure altitude is 2000 ft and the outside air temperature is +21 °C. What is the approximate density altitude? (Use 120 ft per °C deviation from ISA.)",
+      "options": [
+        "About 3200 ft",
+        "About 2000 ft",
+        "About 800 ft",
+        "About 4500 ft"
+      ],
+      "correctIndex": 0,
+      "explanation": "ISA temperature at 2000 ft = 15 − 2 × 2 = +11 °C. Deviation = +10 °C. Density altitude ≈ PA + 120 × ISA deviation = 2000 + 1200 = 3200 ft. A high density altitude means longer take-off distance and poorer climb.",
+      "source": "FAA PHAK, ch. 11 'Density altitude'"
+    },
+    {
+      "question": "Runway 27 is in use and the wind is 300°/20 kt. What is the crosswind component?",
+      "options": [
+        "5 kt",
+        "17 kt",
+        "20 kt",
+        "10 kt"
+      ],
+      "correctIndex": 3,
+      "explanation": "Angle between wind and runway = 300° − 270° = 30°. Crosswind = 20 × sin 30° = 20 × 0.5 = 10 kt (from the right). Headwind = 20 × cos 30° ≈ 17 kt.",
+      "source": "Calculation – wind components (FAA PHAK, ch. 11)"
+    },
+    {
+      "question": "Runway 27 is in use and the wind is 330°/20 kt. What is the headwind component?",
+      "options": [
+        "17 kt",
+        "10 kt",
+        "20 kt",
+        "0 kt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Angle = 330° − 270° = 60°. Headwind = 20 × cos 60° = 10 kt; crosswind = 20 × sin 60° ≈ 17 kt.",
+      "source": "Calculation – wind components"
+    },
+    {
+      "question": "The UK CAA Safety Sense leaflet recommends a factor for take-off from dry grass (up to 20 cm, firm soil). By how much should the take-off distance be increased?",
+      "options": [
+        "By 5 %",
+        "By 20 % (factor 1.2)",
+        "By 50 % (factor 1.5)",
+        "No increase is needed for dry grass"
+      ],
+      "correctIndex": 1,
+      "explanation": "Safety Sense 7 factors for take-off: dry grass ×1.2, wet grass ×1.3, 2 % upslope ×1.1, tailwind of 10 % of lift-off speed ×1.2, soft ground/snow ×1.25 or more, 10 % mass increase ×1.2, +1000 ft elevation ×1.1.",
+      "source": "UK CAA Safety Sense Leaflet 7c 'Aeroplane Performance'"
+    },
+    {
+      "question": "Several adverse factors affect the take-off (e.g. dry grass ×1.2 and 2 % upslope ×1.1). How are the factors combined?",
+      "options": [
+        "They are added: 1.2 + 1.1 = 2.3",
+        "Only the largest factor is applied",
+        "They are multiplied: 1.2 × 1.1 = 1.32",
+        "They are averaged"
+      ],
+      "correctIndex": 2,
+      "explanation": "Performance factors must be multiplied. Example: 400 m × 1.2 × 1.1 = 528 m; the CAA additionally recommends a safety factor of 1.33 for take-off (1.43 for landing) when using unfactored data.",
+      "source": "UK CAA Safety Sense Leaflet 7c"
+    },
+    {
+      "question": "According to the UK CAA Safety Sense factors, how does a tailwind component of 10 % of the lift-off speed affect the take-off distance?",
+      "options": [
+        "It increases it by about 20 %",
+        "It increases it by about 5 %",
+        "It reduces it by about 10 %",
+        "It has no effect"
+      ],
+      "correctIndex": 0,
+      "explanation": "A tailwind of 10 % of the lift-off speed increases the take-off distance by about 20 % (factor 1.2); the same factor applies to landing distance.",
+      "source": "UK CAA Safety Sense Leaflet 7c"
+    },
+    {
+      "question": "The aircraft mass increases by 10 %. By approximately how much does the take-off distance increase (CAA rule of thumb)?",
+      "options": [
+        "By about 5 %",
+        "By about 10 %",
+        "By about 50 %",
+        "By about 20 %"
+      ],
+      "correctIndex": 3,
+      "explanation": "A 10 % increase in mass increases the take-off distance by about 20 % (factor 1.2) and the landing distance by about 10 %.",
+      "source": "UK CAA Safety Sense Leaflet 7c"
+    },
+    {
+      "question": "How many litres are 40 US gallons (1 USG = 3.785 l)?",
+      "options": [
+        "About 151 l",
+        "About 182 l",
+        "About 105 l",
+        "About 40 l"
+      ],
+      "correctIndex": 0,
+      "explanation": "40 × 3.785 = 151.4 l. (1 imperial gallon = 4.546 l; AVGAS density about 0.72 kg/l, so 151 l ≈ 109 kg.)",
+      "source": "Calculation – unit conversion"
+    },
+    {
+      "question": "Given: pilot and front passenger 150 kg at arm 1.0 m; basic empty mass 650 kg at arm 0.9 m; baggage 30 kg at arm 2.0 m. Where is the centre of gravity?",
+      "options": [
+        "0.90 m",
+        "0.96 m",
+        "1.00 m",
+        "1.30 m"
+      ],
+      "correctIndex": 1,
+      "explanation": "Moments: 650 × 0.9 = 585; 150 × 1.0 = 150; 30 × 2.0 = 60. Total moment = 795 kg·m, total mass = 830 kg. CG = 795 / 830 ≈ 0.96 m.",
+      "source": "Calculation – CG = Σ moments / Σ masses (FAA PHAK, ch. 10)"
+    },
+    {
+      "question": "An aeroplane of 900 kg total mass has 30 kg of baggage moved 1.5 m further aft. By how much does the CG move?",
+      "options": [
+        "0.5 m aft",
+        "0.15 m forward",
+        "0.05 m aft",
+        "0.05 m forward"
+      ],
+      "correctIndex": 2,
+      "explanation": "CG shift = (moved mass × distance moved) / total mass = (30 × 1.5) / 900 = 0.05 m, in the direction the mass was moved (aft).",
+      "source": "Calculation – weight shift formula (FAA PHAK, ch. 10)"
+    },
+    {
+      "question": "A flight of 150 NM is planned at a groundspeed of 120 kt with a fuel flow of 32 l/h. What is the trip fuel?",
+      "options": [
+        "32 l",
+        "48 l",
+        "50 l",
+        "40 l"
+      ],
+      "correctIndex": 3,
+      "explanation": "Time = 150 / 120 = 1.25 h (1 h 15 min). Trip fuel = 1.25 × 32 = 40 l. Reserve and other fuel must be added.",
+      "source": "Calculation – fuel planning"
+    },
+    {
+      "question": "Given: fuel flow 30 l/h, trip time 1 h 20 min, contingency 5 % of trip fuel, final reserve 30 min, taxi 3 l. What is the minimum fuel required at engine start?",
+      "options": [
+        "60 l",
+        "57 l",
+        "43 l",
+        "75 l"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trip = 1.333 h × 30 = 40 l; contingency = 2 l; final reserve = 0.5 × 30 = 15 l; taxi = 3 l. Total = 40 + 2 + 15 + 3 = 60 l.",
+      "source": "Calculation – fuel planning (taxi + trip + contingency + reserve)"
+    },
+    {
+      "question": "How does a headwind affect the climb of an aeroplane flying at Vy?",
+      "options": [
+        "The rate of climb increases",
+        "The climb angle relative to the ground increases, the rate of climb is unchanged",
+        "The climb angle relative to the ground decreases",
+        "Neither the climb angle nor the rate of climb changes"
+      ],
+      "correctIndex": 1,
+      "explanation": "The rate of climb (vertical speed) depends on excess power and is not affected by a steady wind, but a headwind reduces the groundspeed, so the climb gradient over the ground becomes steeper – helpful for obstacle clearance.",
+      "source": "FAA PHAK, ch. 11 'Climb performance'"
+    },
+    {
+      "question": "How does a tailwind affect the landing distance?",
+      "options": [
+        "It shortens it",
+        "It has no influence",
+        "It increases it significantly (about 20 % for a tailwind of 10 % of the landing speed)",
+        "It only affects the approach angle"
+      ],
+      "correctIndex": 2,
+      "explanation": "A tailwind increases the groundspeed at touchdown, so the landing distance increases considerably; the CAA factor is ×1.2 for a tailwind component of 10 % of the landing speed.",
+      "source": "UK CAA Safety Sense Leaflet 7c"
+    }
+  ],
+  "agk": [
+    {
+      "question": "Both the alternator and the battery fail in flight. What happens to a conventional piston engine with magneto ignition?",
+      "options": [
+        "It stops immediately",
+        "It continues to run, because the magnetos generate their own ignition current",
+        "It runs on one magneto only",
+        "It runs only if the starter is engaged"
+      ],
+      "correctIndex": 1,
+      "explanation": "Magnetos are self-contained generators driven by the engine; the ignition system is independent of the aircraft electrical system. Electrical instruments, radios, flaps and fuel gauges will however fail.",
+      "source": "FAA PHAK, ch. 7 'Ignition system'"
+    },
+    {
+      "question": "What is the danger of a broken magneto ground wire (P-lead)?",
+      "options": [
+        "The engine cannot be started",
+        "The magneto cannot be switched off – the engine may fire if the propeller is moved even with the ignition switch OFF",
+        "The engine runs rough at high power",
+        "The battery is discharged"
+      ],
+      "correctIndex": 1,
+      "explanation": "The ignition switch turns a magneto off by grounding it through the P-lead. If the lead is broken, the magneto stays 'live': moving the propeller by hand can start the engine. Always treat a propeller as live.",
+      "source": "FAA PHAK, ch. 7 'Ignition system'"
+    },
+    {
+      "question": "What is the purpose of the impulse coupling on a magneto?",
+      "options": [
+        "To advance the ignition timing at high RPM",
+        "To synchronise the two magnetos",
+        "To produce a strong, retarded spark at the low cranking speed during engine start",
+        "To charge the battery"
+      ],
+      "correctIndex": 2,
+      "explanation": "At cranking speed the magneto turns too slowly to produce a good spark. The impulse coupling winds up a spring and then snaps the magneto forward, producing a hot spark that is also retarded for starting.",
+      "source": "FAA Aviation Maintenance Technician Handbook – Powerplant, ch. 'Ignition systems'"
+    },
+    {
+      "question": "What is detonation in a piston engine?",
+      "options": [
+        "Ignition of the mixture by a hot spot before the spark occurs",
+        "Burning of the mixture in the exhaust",
+        "Normal combustion at high power",
+        "An explosive, uncontrolled combustion of the remaining mixture in the cylinder after the normal ignition"
+      ],
+      "correctIndex": 3,
+      "explanation": "Detonation is the sudden explosion of the end gas instead of a controlled flame front. Causes: fuel with too low octane rating, too lean mixture, high cylinder temperatures, high manifold pressure. Remedies: enrich, reduce power, increase cooling.",
+      "source": "FAA PHAK, ch. 7 'Detonation and pre-ignition'"
+    },
+    {
+      "question": "What is pre-ignition?",
+      "options": [
+        "Ignition of the mixture by a hot spot (e.g. carbon deposit) before the normal spark",
+        "A late spark",
+        "Ignition with an impulse coupling",
+        "Explosive combustion after the spark"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pre-ignition occurs when the fuel/air mixture is ignited prematurely by a local hot spot such as a glowing carbon deposit or overheated spark plug. It can cause rough running, power loss and engine damage, and often occurs together with detonation.",
+      "source": "FAA PHAK, ch. 7 'Detonation and pre-ignition'"
+    },
+    {
+      "question": "In which temperature range should a pilot expect a risk of carburettor icing when the humidity is high?",
+      "options": [
+        "Only below −10 °C",
+        "Only between −20 °C and −5 °C",
+        "Only above +30 °C",
+        "Roughly between −10 °C and +30 °C, especially at reduced power"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fuel evaporation and the pressure drop in the venturi can cool the air by up to 30 °C, so carb icing can occur on warm humid days. Risk is highest with high humidity and at low power settings (descent). Serious icing has been produced at outside temperatures above 25 °C.",
+      "source": "UK CAA Safety Sense 14 'Piston Engine Icing'; EGAST GA5; CAA NZ"
+    },
+    {
+      "question": "With a fixed-pitch propeller, carburettor heat is applied. The RPM first drops and then slowly increases. What does this indicate?",
+      "options": [
+        "Carburettor ice was present and is now melting",
+        "There was no carburettor ice",
+        "The mixture is too lean",
+        "The magnetos are faulty"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hot air is less dense, so the RPM always drops at first. If ice was present, the RPM then rises as the ice melts (rough running may occur briefly as the water passes through the engine). Without ice, the RPM stays at the lower value.",
+      "source": "FAA PHAK, ch. 7 'Carburetor icing'"
+    },
+    {
+      "question": "What is vapour lock?",
+      "options": [
+        "Water in the fuel tank",
+        "A blocked tank vent",
+        "Fuel vaporising in the fuel lines (e.g. due to heat), interrupting the fuel flow to the engine",
+        "Ice in the carburettor"
+      ],
+      "correctIndex": 2,
+      "explanation": "High temperatures (hot engine compartment, high altitude, hot day) can cause the fuel to vaporise in the lines or pump; the vapour bubbles block the flow and the engine may stop. Electric boost pumps help to prevent it.",
+      "source": "FAA PHAK, ch. 7 'Fuel systems'"
+    },
+    {
+      "question": "The ammeter shows a continuous discharge in flight. What is the most likely cause and the correct action?",
+      "options": [
+        "The battery is overcharged – switch off the battery",
+        "Alternator failure – reduce the electrical load and land as soon as practical",
+        "The magnetos are faulty – switch to BOTH",
+        "Normal indication – no action needed"
+      ],
+      "correctIndex": 1,
+      "explanation": "A discharge shows that the battery is supplying the electrical system, i.e. the alternator is not charging. Switch off non-essential equipment to conserve battery power, follow the POH checklist and land as soon as practical.",
+      "source": "FAA PHAK, ch. 7 'Electrical system – ammeter'"
+    },
+    {
+      "question": "In a typical light aeroplane such as the Cessna 172, which instruments are driven by the vacuum system?",
+      "options": [
+        "Airspeed indicator and altimeter",
+        "Turn coordinator and magnetic compass",
+        "Attitude indicator and heading indicator",
+        "Vertical speed indicator and altimeter"
+      ],
+      "correctIndex": 2,
+      "explanation": "The engine-driven vacuum pump drives the gyros of the attitude indicator and heading indicator. The turn coordinator is usually electric (to provide redundancy). ASI, altimeter and VSI are pitot-static instruments.",
+      "source": "FAA PHAK, ch. 8 'Gyroscopic flight instruments'"
+    },
+    {
+      "question": "Why must the heading indicator be checked and realigned with the magnetic compass regularly (e.g. every 15 minutes)?",
+      "options": [
+        "Because of precession / apparent drift of the gyro",
+        "Because of the magnetic variation",
+        "Because of the deviation of the compass",
+        "Because the vacuum pressure varies with altitude"
+      ],
+      "correctIndex": 0,
+      "explanation": "The heading indicator has no north-seeking capability; bearing friction (precession) and the Earth's rotation (apparent drift) make it drift. It must be aligned with the compass in straight, unaccelerated flight.",
+      "source": "FAA PHAK, ch. 8 'Heading indicator'"
+    },
+    {
+      "question": "The pitot tube becomes blocked by ice, but its drain hole stays open. How does the airspeed indicator react?",
+      "options": [
+        "It acts like an altimeter",
+        "It freezes at the current value",
+        "It reads too high",
+        "The indication drops to zero"
+      ],
+      "correctIndex": 3,
+      "explanation": "With the ram-air inlet blocked and the drain open, the pressure in the pitot line leaks to atmospheric pressure, so the ASI drops to zero. If both inlet and drain are blocked, the ASI acts like an altimeter.",
+      "source": "FAA PHAK, ch. 8 'Blockage of the pitot-static system'"
+    },
+    {
+      "question": "Both the pitot inlet and its drain hole are blocked. What does the airspeed indicator show during a climb at constant airspeed?",
+      "options": [
+        "An increasing airspeed (it behaves like an altimeter)",
+        "A decreasing airspeed",
+        "A constant, correct airspeed",
+        "Zero"
+      ],
+      "correctIndex": 0,
+      "explanation": "The trapped pitot pressure stays constant while the static pressure decreases in the climb, so the difference – and the indicated airspeed – increases. In a descent the ASI under-reads.",
+      "source": "FAA PHAK, ch. 8 'Blockage of the pitot-static system'"
+    },
+    {
+      "question": "The static port is blocked during a climb. What do the instruments show?",
+      "options": [
+        "Altimeter normal, VSI zero",
+        "Altimeter frozen at the blockage altitude, VSI zero, ASI under-reads in the climb",
+        "Altimeter over-reads, ASI zero",
+        "All instruments read normally"
+      ],
+      "correctIndex": 1,
+      "explanation": "With the static pressure trapped, the altimeter freezes, the VSI shows zero, and the ASI is wrong: it under-reads when climbing above and over-reads when descending below the blockage altitude.",
+      "source": "FAA PHAK, ch. 8 'Blocked static system'"
+    },
+    {
+      "question": "The alternate static source (inside the cabin) is selected. What is the typical effect on the instruments?",
+      "options": [
+        "Altimeter and ASI read slightly lower",
+        "No effect at all",
+        "Altimeter and ASI read slightly higher; the VSI briefly shows a climb",
+        "Only the VSI is affected"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cabin pressure is usually slightly lower than the outside static pressure (venturi effect), so the altimeter reads higher, the ASI reads higher and the VSI momentarily indicates a climb.",
+      "source": "FAA PHAK, ch. 8 'Alternate static source'"
+    },
+    {
+      "question": "In the northern hemisphere, an aeroplane on an easterly heading accelerates. What does the magnetic compass indicate?",
+      "options": [
+        "A turn towards south",
+        "No change",
+        "A turn towards west",
+        "A turn towards north"
+      ],
+      "correctIndex": 3,
+      "explanation": "Acceleration error (northern hemisphere, east/west headings): ANDS – Accelerate North, Decelerate South. Acceleration shows an apparent turn to the north, deceleration to the south.",
+      "source": "FAA PHAK, ch. 8 'Magnetic compass – acceleration error'"
+    },
+    {
+      "question": "On an aeroplane with a constant-speed propeller, which instruments are used to set engine power?",
+      "options": [
+        "Manifold pressure gauge and tachometer (RPM)",
+        "Tachometer only",
+        "Oil pressure and oil temperature",
+        "EGT and fuel flow only"
+      ],
+      "correctIndex": 0,
+      "explanation": "With a constant-speed propeller the RPM is held constant by the governor, so power is set with the throttle (manifold pressure) and the propeller lever (RPM).",
+      "source": "FAA PHAK, ch. 7 'Constant-speed propeller'"
+    },
+    {
+      "question": "The cylinder head temperature is too high in cruise. Which action helps to reduce it?",
+      "options": [
+        "Lean the mixture further",
+        "Reduce airspeed and climb",
+        "Close the cowl flaps",
+        "Enrich the mixture, reduce power and/or increase airspeed (open cowl flaps if installed)"
+      ],
+      "correctIndex": 3,
+      "explanation": "A richer mixture cools the cylinders; reducing power lowers heat generation; more airspeed and open cowl flaps increase cooling airflow.",
+      "source": "FAA PHAK, ch. 7 'Engine cooling systems'"
+    },
+    {
+      "question": "What is the likely consequence of refuelling a piston engine aeroplane designed for AVGAS with Jet A-1?",
+      "options": [
+        "Slightly higher fuel consumption only",
+        "Severe detonation and probable engine failure shortly after take-off",
+        "Better performance because of the higher energy content",
+        "No consequence, the fuels are interchangeable"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jet A-1 (kerosene, clear to straw coloured) has a very low octane rating for a spark-ignition engine; mixed or used in place of AVGAS it causes detonation and engine failure. Always check fuel grade and colour (AVGAS 100LL is blue).",
+      "source": "FAA PHAK, ch. 7 'Fuel contamination'"
+    },
+    {
+      "question": "Under Part-ML/Part-M, how long is an airworthiness review certificate (ARC) valid?",
+      "options": [
+        "6 months",
+        "Unlimited",
+        "1 year",
+        "3 years"
+      ],
+      "correctIndex": 2,
+      "explanation": "An ARC is valid for one year and confirms that the aircraft has been found airworthy at the last airworthiness review; the certificate of airworthiness only remains valid together with a valid ARC.",
+      "source": "Part-ML ML.A.902 / Part-M M.A.902 (Reg. (EU) 1321/2014)"
+    }
+  ],
+  "navigation": [
+    {
+      "question": "In which frequency band do VORs operate?",
+      "options": [
+        "190–1750 kHz",
+        "108.0–117.95 MHz",
+        "118.0–136.975 MHz",
+        "962–1213 MHz"
+      ],
+      "correctIndex": 1,
+      "explanation": "VORs operate in the VHF band 108.0–117.95 MHz. NDBs use 190–1750 kHz (LF/MF), VHF voice communication 118.0–136.975 MHz, and DME the UHF band around 962–1213 MHz.",
+      "source": "FAA AIM 1-1-3; ICAO Annex 10"
+    },
+    {
+      "question": "Magnetic heading 060°, ADF relative bearing 090°. What is the QDM to the NDB?",
+      "options": [
+        "030°",
+        "090°",
+        "150°",
+        "330°"
+      ],
+      "correctIndex": 2,
+      "explanation": "Magnetic bearing to the station (QDM) = MH + RB = 060° + 090° = 150°. The QDR (from the station) would be 330°.",
+      "source": "Calculation – ADF: QDM = MH + RB"
+    },
+    {
+      "question": "Magnetic heading 300°, ADF relative bearing 120°. What is the QDM to the NDB?",
+      "options": [
+        "060°",
+        "180°",
+        "240°",
+        "300°"
+      ],
+      "correctIndex": 0,
+      "explanation": "QDM = MH + RB = 300° + 120° = 420° − 360° = 060°.",
+      "source": "Calculation – ADF: QDM = MH + RB"
+    },
+    {
+      "question": "An aircraft flies directly over a VOR station. What does the indicator show?",
+      "options": [
+        "The TO/FROM flag stays on TO and the needle centres",
+        "The VOR indication is very accurate overhead",
+        "The DME shows zero",
+        "In the 'cone of confusion' the indications are unreliable, then the flag changes from TO to FROM"
+      ],
+      "correctIndex": 3,
+      "explanation": "Above the station there is a cone with no usable signal: the CDI swings and the flag may show OFF. After station passage the TO/FROM indicator changes from TO to FROM. The DME shows the height (slant range), not zero.",
+      "source": "FAA PHAK, ch. 16 'VOR – station passage'"
+    },
+    {
+      "question": "An aircraft flies at 5000 ft above a VOR at sea level. What is the approximate maximum reception range (line of sight)?",
+      "options": [
+        "About 40 NM",
+        "About 87 NM",
+        "About 150 NM",
+        "About 200 NM"
+      ],
+      "correctIndex": 1,
+      "explanation": "Range ≈ 1.23 × √(height in ft) = 1.23 × √5000 ≈ 1.23 × 70.7 ≈ 87 NM. Terrain and the station's designated operational coverage may further limit it.",
+      "source": "Radio horizon formula (ICAO Handbook on Radio Frequency Spectrum Requirements)"
+    },
+    {
+      "question": "On a chart with a scale of 1:500 000, what distance does 1 cm on the chart represent?",
+      "options": [
+        "500 m",
+        "50 km",
+        "5 NM",
+        "5 km"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 cm × 500 000 = 500 000 cm = 5 000 m = 5 km (about 2.7 NM). The ICAO 1:500 000 chart is the standard VFR navigation chart.",
+      "source": "Calculation – chart scale"
+    },
+    {
+      "question": "On a 1:500 000 chart, a route measures 12 cm. What is the distance in nautical miles?",
+      "options": [
+        "About 32 NM",
+        "About 60 NM",
+        "About 12 NM",
+        "About 6 NM"
+      ],
+      "correctIndex": 0,
+      "explanation": "12 cm × 5 km = 60 km. 60 km / 1.852 ≈ 32.4 NM.",
+      "source": "Calculation – chart scale and 1 NM = 1.852 km"
+    },
+    {
+      "question": "What is 90 kt in km/h?",
+      "options": [
+        "About 104 km/h",
+        "About 144 km/h",
+        "About 167 km/h",
+        "About 180 km/h"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 kt = 1 NM/h = 1.852 km/h. 90 × 1.852 ≈ 166.7 km/h.",
+      "source": "Calculation – unit conversion"
+    },
+    {
+      "question": "During cruise, the aeroplane drifts to the right of the planned track. From which side is the wind blowing?",
+      "options": [
+        "From the left",
+        "From the right",
+        "From directly ahead",
+        "From directly behind"
+      ],
+      "correctIndex": 0,
+      "explanation": "The wind pushes the aircraft downwind: a right drift means the wind comes from the left. To correct, the heading must be turned into the wind (to the left).",
+      "source": "EASA PPL syllabus – wind triangle"
+    },
+    {
+      "question": "What is the 'drift angle'?",
+      "options": [
+        "The angle between true north and magnetic north",
+        "The angle between the heading and the track (path over the ground)",
+        "The angle between magnetic north and compass north",
+        "The angle between the track and the planned course after a correction"
+      ],
+      "correctIndex": 1,
+      "explanation": "Drift angle = angle between heading (where the nose points) and track made good over the ground, caused by the wind. Variation is true vs. magnetic north, deviation is magnetic vs. compass north.",
+      "source": "EASA PPL syllabus – navigation terms"
+    },
+    {
+      "question": "An aircraft passes two checkpoints 18 NM apart in 9 minutes. What is the groundspeed?",
+      "options": [
+        "108 kt",
+        "162 kt",
+        "90 kt",
+        "120 kt"
+      ],
+      "correctIndex": 3,
+      "explanation": "GS = distance / time = 18 NM / (9/60 h) = 18 × 60 / 9 = 120 kt.",
+      "source": "Calculation – speed = distance / time"
+    },
+    {
+      "question": "True course 090°, variation 5° E. What is the magnetic course?",
+      "options": [
+        "095°",
+        "085°",
+        "090°",
+        "275°"
+      ],
+      "correctIndex": 1,
+      "explanation": "Magnetic = True − East variation (+ West variation): 090° − 5° = 085°. Mnemonic: 'East is least, West is best' when converting true to magnetic.",
+      "source": "Calculation – TC ± VAR = MC"
+    },
+    {
+      "question": "On the ICAO aeronautical chart 1:500 000, how is terrain elevation shown?",
+      "options": [
+        "Only by spot heights in metres",
+        "By isogonic lines",
+        "By contour lines, colour tints and spot heights (normally in feet)",
+        "Terrain is not shown on aeronautical charts"
+      ],
+      "correctIndex": 2,
+      "explanation": "Relief is shown with contour lines, layer colour tints and spot heights; elevations and obstacles on ICAO charts are given in feet (check the chart legend). Isogonic lines show magnetic variation.",
+      "source": "ICAO Annex 4 'Aeronautical Charts' – Aeronautical Chart ICAO 1:500 000"
+    },
+    {
+      "question": "What is meant by 'dead reckoning' (DR) navigation?",
+      "options": [
+        "Navigation by radio aids only",
+        "Navigation with GPS",
+        "Following line features such as roads and railways",
+        "Determining position by calculation from heading, airspeed, wind and elapsed time"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dead reckoning computes the present position from a known starting point using heading, true airspeed, wind and elapsed time. It is combined with map reading (pilotage) in VFR navigation.",
+      "source": "FAA PHAK, ch. 16 'Dead reckoning'"
+    },
+    {
+      "question": "How should a VFR pilot use a GPS receiver for navigation?",
+      "options": [
+        "As a supplement, cross-checking it with map reading and other aids and making sure the database is current",
+        "As the only means of navigation; no chart is needed",
+        "Only when flying above clouds",
+        "Only for the approach"
+      ],
+      "correctIndex": 0,
+      "explanation": "VFR GPS units are an aid. The pilot must still plan with a current chart, cross-check positions visually, verify the database and be prepared for loss of signal or wrong waypoint entries.",
+      "source": "FAA AIM, ch. 1 'Global Positioning System (GPS)'"
+    }
+  ]
+};
 
-/* NOU: Elemente pentru Rezultate */
-const resultSection = document.getElementById("result-section");
-const scoreDisplayEl = document.getElementById("score-display");
-const historyListEl = document.getElementById("history-list");
+/* =====================================================================
+   EXAM SETTINGS
+   ===================================================================== */
+const TEST_TIME_SECONDS = 1800;   // 30 minutes
+const PASS_PERCENTAGE = 95;       // pass mark
+const QUESTIONS_PER_TEST = 50;    // questions per exam
 
-const quizEl = document.getElementById("quiz");
-const submitBtn = document.getElementById("submit");
-const timerEl = document.getElementById("timer");
-const resultEl = document.getElementById("result");
-const progressEl = document.getElementById("progress");
-const prevBtn = document.getElementById("prev");
-const nextBtn = document.getElementById("next");
-const gridEl = document.getElementById("question-grid");
-const welcomeEl = document.getElementById("welcome");
-const examTitleEl = document.getElementById("exam-title");
+const SUBJECTS = [
+  { key: "airlaw",        code: "10", name: "Air Law",                         color: "#4f46e5" },
+  { key: "hp",            code: "20", name: "Human Performance",               color: "#db2777" },
+  { key: "meteorology",   code: "30", name: "Meteorology",                     color: "#0891b2" },
+  { key: "communication", code: "40", name: "Communication",                   color: "#7c3aed" },
+  { key: "pof",           code: "50", name: "Principles of Flight",            color: "#ea580c" },
+  { key: "procedures",    code: "60", name: "Operational Procedures",          color: "#65a30d" },
+  { key: "planning",      code: "70", name: "Flight Performance and Planning", color: "#0d9488" },
+  { key: "agk",           code: "80", name: "Aircraft General Knowledge",      color: "#b45309" },
+  { key: "navigation",    code: "90", name: "Navigation",                      color: "#1d4ed8" },
+  { key: "knowledge",     code: "GK", name: "General Knowledge",               color: "#64748b" }
+].filter(s => Array.isArray(questionBanks[s.key]));
+const SUBJ = Object.fromEntries(SUBJECTS.map(s => [s.key, s]));
+const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
-/* DARK MODE */
+/* =====================================================================
+   EXTRA QUESTIONS – appended at the end of each bank so that the
+   indices (and saved progress) of the original questions never change
+   ===================================================================== */
+if (typeof extraQuestions === "object" && extraQuestions) {
+  for (const key in extraQuestions) {
+    if (!Array.isArray(questionBanks[key]) || questionBanks[key].__extrasAdded) continue;
+    extraQuestions[key].forEach(q => questionBanks[key].push(Object.assign({}, q, { extra: true })));
+    Object.defineProperty(questionBanks[key], "__extrasAdded", { value: true });
+  }
+}
+const countExtra = key => questionBanks[key].filter(q => q.extra).length;
+
+/* =====================================================================
+   LOCAL STORAGE (compatible with accounts from the previous version)
+   ===================================================================== */
+const store = {
+  get(key, def) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
+  set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { toast("Progress could not be saved (storage full?)"); } },
+  raw(key, val) { try { if (val === undefined) return localStorage.getItem(key); if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) { return null; } }
+};
+
+let users = store.get("users", []);
+if (!Array.isArray(users)) users = [];
+let user = null;
+
+function shapeUser(u) {
+  u.history = Array.isArray(u.history) ? u.history : [];
+  u.progress = u.progress || {};     // { subject: { index: {c, w, l, t} } }
+  u.bookmarks = u.bookmarks || {};   // { subject: [index] }
+  u.learnPos = u.learnPos || {};     // { subject: index }
+  u.settings = Object.assign({ shuffle: true, autoNext: false, examExtras: true }, u.settings || {});
+  return u;
+}
+function saveUser() {
+  if (!user) return;
+  const i = users.findIndex(u => u.username === user.username);
+  if (i >= 0) users[i] = user; else users.push(user);
+  store.set("users", users);
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = sel => document.querySelector(sel);
+const view = $("#view");
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function fmtTime(sec) {
+  sec = Math.max(0, Math.round(sec));
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+}
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", " +
+         d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+}
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add("hidden"), 2200);
+}
+function confirmBox(title, text, okLabel, cancelLabel = "Cancel", danger = false) {
+  return new Promise(resolve => {
+    $("#modal-title").textContent = title;
+    $("#modal-text").textContent = text;
+    const actions = $("#modal-actions");
+    actions.innerHTML = "";
+    if (cancelLabel) {
+      const c = document.createElement("button");
+      c.className = "btn ghost"; c.textContent = cancelLabel;
+      c.onclick = () => { $("#modal").classList.add("hidden"); resolve(false); };
+      actions.appendChild(c);
+    }
+    const o = document.createElement("button");
+    o.className = "btn" + (danger ? " bad" : ""); o.textContent = okLabel;
+    o.onclick = () => { $("#modal").classList.add("hidden"); resolve(true); };
+    actions.appendChild(o);
+    $("#modal").classList.remove("hidden");
+  });
+}
+// question text without the trailing "(See image X)" – the image is shown anyway
+function qText(q) {
+  return q.img ? q.question.replace(/\s*\((see|vezi)[^)]*\)\s*$/i, "").trim() || q.question : q.question;
+}
+function imgHtml(q) {
+  if (!q.img) return "";
+  return `<div class="q-img"><img src="${esc(q.img)}" alt="${esc(q.img)}" data-zoom="${esc(q.img)}" loading="lazy">
+          <small>${esc(q.img.replace(/\.png$/i, ""))} · tap the image to zoom and draw</small></div>`;
+}
+const extraBadge = q => q.extra ? `<span class="badge x" title="Additional question – not from the ECQB excerpt">EXTRA</span>` : "";
+const sourceHtml = q => q.source ? `<div class="src">Source: ${esc(q.source)}</div>` : "";
+
+/* =====================================================================
+   PROGRESS
+   ===================================================================== */
+function rec(subj, idx) { return (user.progress[subj] || {})[idx]; }
+function record(subj, idx, ok) {
+  const p = user.progress[subj] || (user.progress[subj] = {});
+  const r = p[idx] || (p[idx] = { c: 0, w: 0 });
+  if (ok) r.c++; else r.w++;
+  r.l = ok ? 1 : 0;        // result of the latest attempt
+  r.t = Date.now();
+}
+function isBookmarked(subj, idx) { return (user.bookmarks[subj] || []).includes(idx); }
+function toggleBookmark(subj, idx) {
+  const b = user.bookmarks[subj] || (user.bookmarks[subj] = []);
+  const i = b.indexOf(idx);
+  if (i >= 0) b.splice(i, 1); else b.push(idx);
+  saveUser();
+  return i < 0;
+}
+function stats(subj) {
+  const total = questionBanks[subj].length;
+  const p = user.progress[subj] || {};
+  let learned = 0, wrong = 0, seen = 0;
+  for (const k in p) { if (+k >= total) continue; seen++; if (p[k].l === 1) learned++; else wrong++; }
+  const exams = user.history.filter(h => h.subjectKey === subj || h.subject === subj);
+  const best = exams.length ? Math.max(...exams.map(h => parseFloat(h.percentage) || 0)) : null;
+  return { total, learned, wrong, seen, unseen: total - seen, pct: Math.round(learned / total * 100), best, exams: exams.length,
+           bookmarks: (user.bookmarks[subj] || []).filter(i => i < total).length, extra: countExtra(subj) };
+}
+function indicesFor(subj, filter) {
+  const bank = questionBanks[subj];
+  const all = [...Array(bank.length).keys()];
+  if (filter === "wrong") return all.filter(i => rec(subj, i) && rec(subj, i).l === 0);
+  if (filter === "unlearned") return all.filter(i => !rec(subj, i) || rec(subj, i).l !== 1);
+  if (filter === "unseen") return all.filter(i => !rec(subj, i));
+  if (filter === "bookmarks") return all.filter(i => isBookmarked(subj, i));
+  if (filter === "extra") return all.filter(i => bank[i].extra);
+  return all;
+}
+
+/* =====================================================================
+   TOP BAR + MENU
+   ===================================================================== */
+let backHandler = null;
+let currentScreen = "home";
+function setTop(title, sub = "", back = null, extraHtml = "") {
+  $("#topbar").classList.remove("hidden");
+  $("#tb-title").textContent = title;
+  $("#tb-sub").textContent = sub;
+  $("#tb-extra").innerHTML = extraHtml;
+  backHandler = back;
+  $("#tb-back").classList.toggle("hidden", !back);
+  window.scrollTo(0, 0);
+}
+$("#tb-back").onclick = () => backHandler && backHandler();
+$("#tb-menu").onclick = openSheet;
+$("#sheet-backdrop").onclick = closeSheet;
+function openSheet() {
+  refreshSwitches();
+  $("#sheet").classList.add("open"); $("#sheet").setAttribute("aria-hidden", "false");
+  $("#sheet-backdrop").classList.remove("hidden");
+}
+function closeSheet() {
+  $("#sheet").classList.remove("open"); $("#sheet").setAttribute("aria-hidden", "true");
+  $("#sheet-backdrop").classList.add("hidden");
+}
+function refreshSwitches() {
+  if (!user) return;
+  const name = user.firstName || user.username;
+  $("#sheet-avatar").textContent = (name[0] || "P").toUpperCase();
+  $("#sheet-name").textContent = name;
+  $("#sheet-user").textContent = user.guest ? "Local profile (no password)" : "@" + user.username;
+  $("#sw-dark").classList.toggle("on", document.body.classList.contains("dark"));
+  $("#sw-music").classList.toggle("on", !$("#bg-music").paused);
+  $("#sw-shuffle").classList.toggle("on", !!user.settings.shuffle);
+  $("#sw-autonext").classList.toggle("on", !!user.settings.autoNext);
+  $("#sw-extras").classList.toggle("on", !!user.settings.examExtras);
+}
+$("#sheet").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-action]");
+  if (!b) return;
+  const a = b.dataset.action;
+  if (a === "toggle-dark") { toggleDarkMode(); refreshSwitches(); return; }
+  if (a === "toggle-music") { toggleMusic(); setTimeout(refreshSwitches, 150); return; }
+  if (a === "toggle-shuffle") { user.settings.shuffle = !user.settings.shuffle; saveUser(); refreshSwitches(); toast(user.settings.shuffle ? "Answer options will be shuffled" : "Answer options keep their original order"); return; }
+  if (a === "toggle-autonext") { user.settings.autoNext = !user.settings.autoNext; saveUser(); refreshSwitches(); return; }
+  if (a === "toggle-extras") { user.settings.examExtras = !user.settings.examExtras; saveUser(); refreshSwitches(); toast(user.settings.examExtras ? "Exams include the extra questions" : "Exams use only the ECQB questions"); return; }
+  closeSheet();
+  if (exam && !exam.done && (a === "home" || a === "history" || a === "logout")) {
+    const ok = await confirmBox("Leave the exam?", "The exam in progress will be cancelled and not saved.", "Leave", "Stay", true);
+    if (!ok) return;
+    stopExam();
+  }
+  if (a === "home") renderHome();
+  if (a === "history") renderHistory();
+  if (a === "logout") logout();
+});
+
 function toggleDarkMode() {
   document.body.classList.toggle("dark");
   const isDark = document.body.classList.contains("dark");
-  localStorage.setItem("darkMode", isDark ? "on" : "off");
-  const btn = document.getElementById("dark-toggle");
-  if(btn) btn.textContent = isDark ? "☀️" : "🌙";
+  store.raw("darkMode", isDark ? "on" : "off");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", isDark ? "#050b16" : "#0b1f3a");
 }
-
-/* NAVIGARE SECTIUNI */
-function showSection(section) {
-  // Ascundem tot
-  if(loginSection) loginSection.style.display = "none";
-  if(registerSection) registerSection.style.display = "none";
-  if(subjectSection) subjectSection.style.display = "none";
-  if(startSection) startSection.style.display = "none";
-  if(quizSection) quizSection.style.display = "none";
-  if(resultSection) resultSection.style.display = "none";
-  
-  // Afisam ce trebuie
-  if(section) section.style.display = "block";
-}
-
-/* QUIZ STATE */
-let shuffledQuestions = [];
-let currentQuestion = 0;
-let userAnswers = [];
-let timeLeft;
-let timerInterval;
-let answered = [];
-let selectedSubject = null;
-let wrongQuestions = [];
-let isMistakeMode = false;
-
-/* LOGIN / REGISTER */
-function showRegister() { showSection(registerSection); }
-function showLogin() { showSection(loginSection); }
-
-function register() {
-  const username = regUsername().value;
-  if (users.find(u => u.username === username)) {
-    alert("Username already exists");
-    return;
-  }
-  const user = {
-    username,
-    password: regPassword().value,
-    firstName: regFirst().value,
-    lastName: regLast().value,
-    birthDate: regBirth().value,
-    history: []
-  };
-  users.push(user);
-  localStorage.setItem("users", JSON.stringify(users));
-  loginUser(user);
-}
-
-function login() {
-  const user = users.find(u => u.username === loginUsername().value && u.password === loginPassword().value);
-  if (!user) {
-    alert("Invalid credentials");
-    return;
-  }
-  loginUser(user);
-}
-
-function loginUser(user) {
-  currentUser = user;
-  localStorage.setItem("loggedUser", user.username);
-  showSection(subjectSection);
-  welcomeEl.textContent = `Welcome back, ${user.firstName}`;
-}
-
-function logout() {
-  localStorage.removeItem("loggedUser");
-  showSection(loginSection);
-}
-
-/* INPUT HELPERS */
-const loginUsername = () => document.getElementById("login-username");
-const loginPassword = () => document.getElementById("login-password");
-const regUsername = () => document.getElementById("reg-username");
-const regPassword = () => document.getElementById("reg-password");
-const regFirst = () => document.getElementById("reg-firstname");
-const regLast = () => document.getElementById("reg-lastname");
-const regBirth = () => document.getElementById("reg-birthdate");
-
-function confirmSubject() {
-  const subject = document.getElementById("subject-select").value;
-  if (!subject) {
-    alert("Please select a subject");
-    return;
-  }
-  selectedSubject = subject;
-  examTitleEl.textContent = `${subject.toUpperCase()} EXAM`;
-  showSection(startSection);
-}
-
-/* START TEST */
-function startTest() {
-  showSection(quizSection);
-  const music = document.getElementById("bg-music");
-  if (music) {
-    music.volume = 0.5;
-    music.play().catch(error => {
-      console.log("Eroare redare audio:", error);
-    });
-  }
-  // --- COD NOU: Ascundem fundalul de meniu și arătăm avionul ---
-  document.body.classList.remove('menu-active');
-  const cessna = document.getElementById('cessna-logo');
-  if (cessna) cessna.style.display = 'block';
-  // ------------------------------------------------------------
-  startQuiz();
-}
-
-/* QUIZ LOGIC */
-function shuffle(arr) { return arr.sort(() => Math.random() - 0.5); }
-
-function startQuiz() {
-  shuffledQuestions = shuffle([...questionBanks[selectedSubject]]).slice(0, QUESTIONS_PER_TEST);
-  currentQuestion = 0;
-  userAnswers = [];
-  answered = [];
-  timeLeft = TEST_TIME_SECONDS;
-  if(resultEl) resultEl.innerHTML = "";
-
-  loadQuestion();
-  startTimer();
-}
-
-function loadQuestion() {
-  const q = shuffledQuestions[currentQuestion];
-  const alreadyAnswered = answered[currentQuestion] === true;
-  
-  // Verificăm dacă a răspuns și dacă a greșit
-  const userMadeMistake = alreadyAnswered && (userAnswers[currentQuestion] !== q.correctIndex);
-  
-  const imageHtml = q.img
-    ? `<div class="image-container">
-         <img src="${q.img}" alt="Exam image" style="max-width: 100%; border-radius: 8px; margin-bottom: 15px; cursor: zoom-in;" onclick="openImageViewer('${q.img}')">
-         <p style="font-size: 0.8rem; color: #7f8c8d; margin-top: -10px;">(Click the image to enlarge it and enable drawing)</p>
-       </div>`
-    : "";
-
-  quizEl.innerHTML = `
-    <div class="question-text">
-      <strong>${currentQuestion + 1}. ${q.question}</strong>
-    </div>
-    ${imageHtml} 
-    ${q.options.map((o, i) => {
-      let className = "";
-      let explanationHtml = "";
-
-      if (alreadyAnswered) {
-        if (i === q.correctIndex) {
-          className = "correct";
-          // Dacă a greșit, generăm div-ul cu explicația fix sub răspunsul corect
-          if (userMadeMistake && q.explanation) {
-            explanationHtml = `
-              <div class="explanation-box">
-                <strong>Explanation:</strong> ${q.explanation}
-              </div>
-            `;
-          }
-        } else if (userAnswers[currentQuestion] === i) {
-          className = "wrong";
-        }
-      }
-
-      return `
-        <div class="option-wrapper">
-          <label class="${className}">
-            <input type="radio" name="answer" value="${i}"
-              ${userAnswers[currentQuestion] === i ? "checked" : ""}
-              ${alreadyAnswered ? "disabled" : ""}
-            >
-            ${o}
-          </label>
-          ${explanationHtml}
-        </div>
-      `;
-    }).join("")}
-  `;
-
-  progressEl.textContent = `Question ${currentQuestion + 1}/${shuffledQuestions.length}`;
-
-  // Navigare
-  nextBtn.style.display = currentQuestion === shuffledQuestions.length - 1 ? "none" : "inline-block";
-  nextBtn.disabled = !answered[currentQuestion];
-  
-  prevBtn.style.display = currentQuestion === 0 ? "none" : "inline-block";
-  
-  submitBtn.style.display = currentQuestion === shuffledQuestions.length - 1 ? "inline-block" : "none";
-  submitBtn.disabled = !answered[currentQuestion];
-  
-  renderGrid();
-}
-
-quizEl.addEventListener("change", e => {
-  if (answered[currentQuestion]) return;
-  userAnswers[currentQuestion] = Number(e.target.value);
-  answered[currentQuestion] = true;
-  loadQuestion();
-});
-
-nextBtn.onclick = () => {
-  if (currentQuestion < shuffledQuestions.length - 1) {
-    currentQuestion++;
-    loadQuestion();
-  }
-};
-
-prevBtn.onclick = () => {
-  if (currentQuestion > 0) {
-    currentQuestion--;
-    loadQuestion();
-  }
-};
-
-/* GRID */
-function renderGrid() {
-  gridEl.innerHTML = "";
-  shuffledQuestions.forEach((q, i) => {
-    const box = document.createElement("div");
-    box.textContent = i + 1;
-    box.className = "q-box";
-
-    if (userAnswers[i] === undefined) box.classList.add("q-unanswered");
-    else if (userAnswers[i] === q.correctIndex) box.classList.add("q-correct");
-    else box.classList.add("q-wrong");
-
-    if (i === currentQuestion) box.classList.add("q-current");
-
-    box.onclick = () => {
-      currentQuestion = i;
-      loadQuestion();
-    };
-    gridEl.appendChild(box);
-  });
-}
-
-/* TIMER */
-function startTimer() {
-  timerEl.textContent = formatTime();
-  if(timerInterval) clearInterval(timerInterval);
-  
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    timerEl.textContent = formatTime();
-    if (timeLeft <= 0) submitTest();
-  }, 1000);
-}
-
-function formatTime() {
-  return `Time: ${String(Math.floor(timeLeft / 60)).padStart(2, "0")}:${String(timeLeft % 60).padStart(2, "0")}`;
-}
-
-/* SUBMIT */
-submitBtn.onclick = submitTest;
-
-function submitTest() {
-  clearInterval(timerInterval);
-  // --- COD NOU: Readucem fundalul de meniu și ascundem avionul ---
-  document.body.classList.add('menu-active');
-  const cessna = document.getElementById('cessna-logo');
-  if (cessna) cessna.style.display = 'none';
-  // --------------------------------------------------------------
-  let score = 0;
-  wrongQuestions = []; // Resetăm lista de greșeli
-
-  shuffledQuestions.forEach((q, i) => {
-    if (userAnswers[i] === q.correctIndex) {
-      score++;
-    } else {
-      wrongQuestions.push(q); // Colectăm întrebarea greșită
-    }
-  });
-
-  const percentage = ((score / shuffledQuestions.length) * 100).toFixed(2);
-  const passed = percentage >= PASS_PERCENTAGE;
-
-  // Actualizăm istoricul doar dacă NU suntem în modul de aprofundare a greșelilor
-  if (!isMistakeMode) {
-    currentUser.history.push({
-      date: new Date().toLocaleString(),
-      score: score,
-      total: shuffledQuestions.length,
-      percentage: percentage,
-      subject: selectedSubject || "General"
-    });
-    users = users.map(u => (u.username === currentUser.username ? currentUser : u));
-    localStorage.setItem("users", JSON.stringify(users));
-  }
-
-  showSection(resultSection);
-
-  const color = passed ? "#2ecc71" : "#e74c3c";
-  const statusText = passed ? "PASS" : "FAIL";
-
-  let mistakeBtnHtml = "";
-  if (wrongQuestions.length > 0) {
-    mistakeBtnHtml = `<button class="mistake-btn" onclick="startMistakesTest()">Review incorrect answers (${wrongQuestions.length})</button>`;
-  }
-
-  scoreDisplayEl.innerHTML = `
-    <h2 style="color: ${color}; font-size: 3rem; margin: 10px 0;">${percentage}%</h2>
-    <h3 style="margin: 0; font-size: 1.5rem; color: #555;">${statusText}</h3>
-    <p style="margin-top: 15px; font-size: 1.1rem;">
-      You answered correctly to <strong>${score}</strong> out of <strong>${shuffledQuestions.length}</strong> questions.
-    </p>
-    ${mistakeBtnHtml}
-  `;
-  
-  renderHistory();
-}
-
-function renderHistory() {
-  historyListEl.innerHTML = "";
-  if (!currentUser.history || currentUser.history.length === 0) {
-    historyListEl.innerHTML = "<p style='text-align:center; color: #777;'>No history available yet.</p>";
-    return;
-  }
-  
-  const reversedHistory = [...currentUser.history].reverse();
-  let htmlContent = '<ul style="list-style: none; padding: 0;">';
-  
-  reversedHistory.forEach(h => {
-    const isPass = parseFloat(h.percentage) >= PASS_PERCENTAGE;
-    const itemColor = isPass ? "#2ecc71" : "#e74c3c";
-    // Check dark mode for history item background
-    const isDark = document.body.classList.contains("dark");
-    const bgColor = isDark ? "#2b2b2b" : "#f9f9f9";
-
-    htmlContent += `
-      <li style="
-        background: ${bgColor};
-        border-left: 5px solid ${itemColor};
-        margin-bottom: 10px;
-        padding: 10px;
-        border-radius: 4px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      ">
-        <div style="flex-grow: 1;">
-          <div style="font-weight: bold; font-size: 0.9rem; opacity: 0.8;">${h.date}</div>
-          <div style="font-size: 0.85rem; text-transform: capitalize;">${h.subject || "Exam"}</div>
-        </div>
-        <div style="font-weight: bold; font-size: 1.2rem; color: ${itemColor};">
-          ${h.percentage}%
-        </div>
-      </li>
-    `;
-  });
-  htmlContent += '</ul>';
-  historyListEl.innerHTML = htmlContent;
-}
-
-function returnToSubjects() {
-  currentQuestion = 0;
-  userAnswers = [];
-  answered = [];
-  quizEl.innerHTML = "";
-  gridEl.innerHTML = "";
-  showSection(subjectSection);
-}
-
-/* INITIALIZARE */
-const logged = localStorage.getItem("loggedUser");
-if (logged) {
-  const user = users.find(u => u.username === logged);
-  if (user) {
-    loginUser(user);
-  } else {
-    showSection(loginSection);
-  }
-} else {
-  showSection(loginSection);
-}
-
-/* DARK MODE PREF */
-const darkPref = localStorage.getItem("darkMode");
-if (darkPref === "on") {
-  document.body.classList.add("dark");
-  const btn = document.getElementById("dark-toggle");
-  if (btn) btn.textContent = "☀️";
-}
-
+// hide the music option if chill.mp3 is not available (e.g. in the online artifact)
+(function () {
+  const src = document.querySelector("#bg-music source");
+  if (src) src.addEventListener("error", () => { const row = document.querySelector('[data-action="toggle-music"]'); if (row) row.style.display = "none"; });
+})();
 function toggleMusic() {
-  const music = document.getElementById("bg-music");
-  const btn = document.getElementById("music-toggle");
-  
-  if (music.paused) {
-    music.play();
-    btn.textContent = "🔊"; 
-  } else {
-    music.pause();
-    btn.textContent = "🔇"; 
+  const music = $("#bg-music");
+  if (music.paused) { music.volume = 0.5; music.play().catch(() => toast("Music could not be started")); }
+  else music.pause();
+}
+
+/* =====================================================================
+   LOGIN / REGISTER
+   ===================================================================== */
+function renderAuth(mode = "login") {
+  $("#topbar").classList.add("hidden");
+  currentScreen = "auth";
+  const reg = mode === "register";
+  view.innerHTML = `
+  <section class="auth">
+    <div class="auth-brand">
+      <img src="cessna.png" alt="Cessna 172 YR-MDP">
+      <h1>PPL(A) Tests</h1>
+      <p>Learn and simulate the private pilot theory exam</p>
+    </div>
+    <form class="auth-card" id="auth-form" autocomplete="on">
+      <h2>${reg ? "Create account" : "Log in"}</h2>
+      <p class="err" id="auth-err"></p>
+      <label class="field"><span>Username</span><input id="a-user" autocomplete="username" autocapitalize="none" required></label>
+      <label class="field"><span>Password</span><input id="a-pass" type="password" autocomplete="${reg ? "new-password" : "current-password"}" required></label>
+      ${reg ? `<label class="field"><span>First name</span><input id="a-first" autocomplete="given-name"></label>` : ""}
+      <button class="btn block" type="submit">${reg ? "Create account" : "Log in"}</button>
+      <div class="auth-alt">
+        ${reg ? `Already have an account? <button type="button" class="link" id="a-switch">Log in</button>`
+              : `No account? <button type="button" class="link" id="a-switch">Create one</button>`}
+        <br><button type="button" class="link" id="a-guest">Continue without an account</button>
+      </div>
+    </form>
+  </section>`;
+  $("#a-switch").onclick = () => renderAuth(reg ? "login" : "register");
+  $("#a-guest").onclick = () => {
+    let g = users.find(u => u.username === "__guest");
+    if (!g) { g = { username: "__guest", password: "", firstName: "Pilot", guest: true, history: [] }; users.push(g); }
+    loginUser(g);
+  };
+  $("#auth-form").onsubmit = e => {
+    e.preventDefault();
+    const name = $("#a-user").value.trim(), pass = $("#a-pass").value;
+    const err = $("#auth-err");
+    if (!name || !pass) { err.textContent = "Enter your username and password."; return; }
+    if (reg) {
+      if (users.find(u => u.username === name)) { err.textContent = "This username already exists."; return; }
+      const u = { username: name, password: pass, firstName: $("#a-first").value.trim() || name, lastName: "", birthDate: "", history: [] };
+      users.push(u); loginUser(u);
+    } else {
+      const u = users.find(u => u.username === name && u.password === pass);
+      if (!u) { err.textContent = "Wrong username or password."; return; }
+      loginUser(u);
+    }
+  };
+}
+function loginUser(u) {
+  user = shapeUser(u);
+  saveUser();
+  store.raw("loggedUser", u.username);
+  renderHome();
+}
+function logout() {
+  store.raw("loggedUser", null);
+  user = null;
+  $("#bg-music").pause();
+  renderAuth();
+}
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+function renderHome() {
+  currentScreen = "home";
+  setTop("PPL(A) Tests", "Private Pilot Licence – theory");
+  const ppl = SUBJECTS.filter(s => s.key !== "knowledge");
+  let tot = 0, learned = 0, wrong = 0;
+  ppl.forEach(s => { const st = stats(s.key); tot += st.total; learned += st.learned; wrong += st.wrong; });
+  const pct = tot ? Math.round(learned / tot * 100) : 0;
+  const passedSubjects = ppl.filter(s => (stats(s.key).best ?? 0) >= PASS_PERCENTAGE).length;
+  const last = SUBJ[store.raw("lastSubject_" + user.username)];
+  const totalWrong = SUBJECTS.reduce((a, s) => a + stats(s.key).wrong, 0);
+
+  view.innerHTML = `
+    <section class="hero">
+      <h2>Hi, ${esc(user.firstName || user.username)}!</h2>
+      <p>${pct >= 100 ? "You have learned every question. Time for exam simulations!" : "Let's learn a few more questions today."}</p>
+      <div class="hero-stats">
+        <div class="ring" style="--p:${pct}"><b>${pct}%</b></div>
+        <div class="hero-nums">
+          <span><b>${learned}</b>learned</span>
+          <span><b>${wrong}</b>wrong</span>
+          <span><b>${passedSubjects}/${ppl.length}</b>passed</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick">
+      <button id="qk-continue" ${last ? "" : "disabled"}>
+        <span class="qi">▶️</span><b>Continue</b><small>${last ? esc(last.name) : "Pick a subject"}</small>
+      </button>
+      <button id="qk-mistakes">
+        <span class="qi">🎯</span><b>My mistakes</b><small>${totalWrong} questions</small>
+      </button>
+      <button id="qk-random">
+        <span class="qi">🎲</span><b>PPL mix</b><small>50-question exam, all subjects</small>
+      </button>
+      <button id="qk-history">
+        <span class="qi">📊</span><b>History</b><small>${user.history.length} exams</small>
+      </button>
+    </div>
+
+    <h3 class="section-title">Subjects</h3>
+    ${SUBJECTS.map(s => subjectCard(s)).join("")}
+  `;
+  view.querySelectorAll(".subject").forEach(b => b.onclick = () => renderSubject(b.dataset.key));
+  $("#qk-continue").onclick = () => last && startLearn(last.key, "all", true);
+  $("#qk-mistakes").onclick = renderMistakesHub;
+  $("#qk-random").onclick = () => startExam("mix");
+  $("#qk-history").onclick = renderHistory;
+}
+function subjectCard(s) {
+  const st = stats(s.key);
+  const g = st.learned / st.total * 100, r = st.wrong / st.total * 100;
+  return `
+  <button class="subject" data-key="${s.key}">
+    <span class="code" style="--c:${s.color}">${s.code}</span>
+    <span class="info">
+      <div class="name">${esc(s.name)}</div>
+      <div class="ro">${st.total} questions${st.extra ? ` · ${st.extra} extra` : ""}</div>
+      <div class="bar"><i class="g" style="width:${g}%"></i><i class="r" style="width:${r}%"></i></div>
+      <div class="meta"><span>${st.learned}/${st.total} learned</span>${st.wrong ? `<span style="color:var(--bad)">${st.wrong} wrong</span>` : ""}${st.best !== null ? `<span>best ${Math.round(st.best)}%</span>` : ""}</div>
+    </span>
+    <span class="pct">${st.pct}%</span>
+  </button>`;
+}
+
+/* =====================================================================
+   SUBJECT SCREEN
+   ===================================================================== */
+function renderSubject(key) {
+  currentScreen = "subject";
+  const s = SUBJ[key], st = stats(key);
+  store.raw("lastSubject_" + user.username, key);
+  setTop(s.name, `${st.total} questions`, renderHome);
+  const pos = user.learnPos[key] || 0;
+  const recent = user.history.filter(h => h.subjectKey === key || h.subject === key).slice(-3).reverse();
+
+  view.innerHTML = `
+    <section class="card">
+      <div class="subj-head">
+        <div class="ring light" style="--p:${st.pct}"><b>${st.pct}%</b></div>
+        <div>
+          <h2>${esc(s.name)}</h2>
+          <p>${st.total} questions${st.extra ? ` (${st.total - st.extra} ECQB + ${st.extra} extra)` : ""}</p>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat g"><b>${st.learned}</b><small>learned</small></div>
+        <div class="stat r"><b>${st.wrong}</b><small>wrong</small></div>
+        <div class="stat"><b>${st.unseen}</b><small>not seen</small></div>
+        <div class="stat y"><b>${st.best !== null ? Math.round(st.best) + "%" : "–"}</b><small>best exam</small></div>
+      </div>
+    </section>
+
+    <h3 class="section-title">Learning</h3>
+    <button class="mode primary" data-m="learn-all">
+      <span class="mi">📖</span>
+      <span class="mt"><b>${pos > 0 ? "Continue learning" : "Start learning"}</b>
+      <small>${pos > 0 ? `From question ${Math.min(pos + 1, st.total)} of ${st.total}` : "All questions in order, with answer and explanation"}</small></span>
+      <span class="chev">›</span>
+    </button>
+    <button class="mode" data-m="learn-unlearned" ${st.total - st.learned ? "" : "disabled"}>
+      <span class="mi">🧠</span>
+      <span class="mt"><b>What I don't know yet</b><small>Unseen + wrong, in random order</small></span>
+      <span class="badge">${st.total - st.learned}</span>
+    </button>
+    <button class="mode" data-m="learn-wrong" ${st.wrong ? "" : "disabled"}>
+      <span class="mi">🎯</span>
+      <span class="mt"><b>My mistakes</b><small>Repeat them until you get them right</small></span>
+      <span class="badge r">${st.wrong}</span>
+    </button>
+    <button class="mode" data-m="learn-bookmarks" ${st.bookmarks ? "" : "disabled"}>
+      <span class="mi">⭐</span>
+      <span class="mt"><b>Bookmarked</b><small>Questions you saved with the star</small></span>
+      <span class="badge y">${st.bookmarks}</span>
+    </button>
+    ${st.extra ? `<button class="mode" data-m="learn-extra">
+      <span class="mi">➕</span>
+      <span class="mt"><b>Extra questions</b><small>Syllabus topics not covered by the ECQB excerpt</small></span>
+      <span class="badge x">${st.extra}</span>
+    </button>` : ""}
+    <button class="mode" data-m="browse">
+      <span class="mi">🔎</span>
+      <span class="mt"><b>Browse questions</b><small>All questions with the correct answer, searchable</small></span>
+      <span class="chev">›</span>
+    </button>
+
+    <h3 class="section-title">Exam</h3>
+    <button class="mode exam" data-m="exam">
+      <span class="mi">⏱️</span>
+      <span class="mt"><b>Exam simulation</b><small>${QUESTIONS_PER_TEST} questions · ${TEST_TIME_SECONDS / 60} min · pass mark ${PASS_PERCENTAGE}%</small></span>
+      <span class="chev">›</span>
+    </button>
+    ${recent.length ? recent.map(historyItem).join("") : ""}
+
+    <div style="text-align:center;margin-top:18px">
+      ${pos > 0 ? `<button class="link" id="restart-learn">Restart learning from the beginning</button><br>` : ""}
+      <button class="link" id="reset-subj" style="color:var(--bad)">Reset progress for this subject</button>
+    </div>
+  `;
+  view.querySelectorAll(".mode").forEach(b => b.onclick = () => {
+    const m = b.dataset.m;
+    if (m === "learn-all") startLearn(key, "all", true);
+    if (m === "learn-unlearned") startLearn(key, "unlearned");
+    if (m === "learn-wrong") startLearn(key, "wrong");
+    if (m === "learn-bookmarks") startLearn(key, "bookmarks");
+    if (m === "learn-extra") startLearn(key, "extra", true);
+    if (m === "browse") renderBrowse(key);
+    if (m === "exam") startExam(key);
+  });
+  const rl = $("#restart-learn");
+  if (rl) rl.onclick = () => { user.learnPos[key] = 0; saveUser(); startLearn(key, "all", true); };
+  $("#reset-subj").onclick = async () => {
+    const ok = await confirmBox("Reset progress?", `Your answers, mistakes and learning position for ${s.name} will be deleted. Exam history is kept.`, "Reset", "Cancel", true);
+    if (!ok) return;
+    delete user.progress[key]; delete user.learnPos[key]; saveUser();
+    toast("Progress reset"); renderSubject(key);
+  };
+}
+
+/* Mistakes across all subjects */
+function renderMistakesHub() {
+  currentScreen = "mistakes";
+  setTop("My mistakes", "By subject", renderHome);
+  const list = SUBJECTS.map(s => ({ s, n: stats(s.key).wrong })).filter(x => x.n > 0);
+  view.innerHTML = list.length
+    ? `<p class="muted" style="margin:4px 4px 14px">A question leaves this list once you answer it correctly.</p>` +
+      list.map(({ s, n }) => `
+      <button class="subject" data-key="${s.key}">
+        <span class="code" style="--c:${s.color}">${s.code}</span>
+        <span class="info"><div class="name">${esc(s.name)}</div><div class="ro">${n} to review</div></span>
+        <span class="badge r">${n}</span>
+      </button>`).join("")
+    : `<div class="empty">🎉<br><br>No mistakes to review.<br>Learn new questions or take an exam simulation.</div>`;
+  view.querySelectorAll(".subject").forEach(b => b.onclick = () => startLearn(b.dataset.key, "wrong", false, renderMistakesHub));
+}
+
+/* =====================================================================
+   LEARNING MODE
+   ===================================================================== */
+let learn = null;
+const FILTER_LABEL = { all: "All questions", unlearned: "What I don't know yet", wrong: "My mistakes", bookmarks: "Bookmarked", extra: "Extra questions", custom: "Mistake review" };
+
+function startLearn(subj, filter, sequential = false, backTo = null, customList = null) {
+  let list = customList || indicesFor(subj, filter);
+  if (!list.length) { toast("There are no questions in this category"); return; }
+  if (!sequential) list = shuffleArr(list);
+  let pos = 0;
+  if (sequential && filter === "all") pos = Math.min(user.learnPos[subj] || 0, list.length - 1);
+  learn = {
+    subj, filter, sequential, list, pos,
+    answers: {},      // position -> chosen original option index
+    order: {},        // position -> option permutation
+    prev: {},         // position -> status before this session
+    ok: 0, bad: 0,
+    back: backTo || (() => renderSubject(subj))
+  };
+  store.raw("lastSubject_" + user.username, subj);
+  renderLearn();
+}
+function optionOrder(state, pos, q) {
+  if (!state.order[pos]) {
+    const idx = q.options.map((_, i) => i);
+    state.order[pos] = user.settings.shuffle ? shuffleArr(idx) : idx;
+  }
+  return state.order[pos];
+}
+function renderLearn() {
+  currentScreen = "learn";
+  const L = learn, s = SUBJ[L.subj];
+  const qi = L.list[L.pos], q = questionBanks[L.subj][qi];
+  const chosen = L.answers[L.pos];
+  const answered = chosen !== undefined;
+  const order = optionOrder(L, L.pos, q);
+  if (!(L.pos in L.prev)) L.prev[L.pos] = rec(L.subj, qi) ? { ...rec(L.subj, qi) } : null;
+  const r = L.prev[L.pos];
+  setTop(s.name, FILTER_LABEL[L.filter] || "Learning", () => { saveUser(); L.back(); });
+
+  const statusBadge = !r ? `<span class="badge">new</span>` : r.l === 1 ? `<span class="badge g">known</span>` : `<span class="badge r">wrong before</span>`;
+  const optsHtml = order.map((oi, k) => {
+    let cls = "opt";
+    if (answered) {
+      if (oi === q.correctIndex) cls += " correct";
+      else if (oi === chosen) cls += " wrong";
+      else cls += " dim";
+    }
+    return `<button class="${cls}" data-oi="${oi}" ${answered ? "disabled" : ""}><span class="l">${LETTERS[k]}</span><span class="t">${esc(q.options[oi])}</span></button>`;
+  }).join("");
+
+  let fb = "";
+  if (answered) {
+    const ok = chosen === q.correctIndex;
+    const corrLetter = LETTERS[order.indexOf(q.correctIndex)];
+    fb = `<div class="feedback ${ok ? "ok" : "bad"}">
+      <h4>${ok ? "✓ Correct!" : `✗ Wrong – the correct answer is ${corrLetter}`}</h4>
+      ${q.explanation ? `<div class="expl"><b>Explanation:</b> ${esc(q.explanation)}</div>` : ""}
+      ${sourceHtml(q)}
+    </div>`;
+  }
+
+  const isLast = L.pos === L.list.length - 1;
+  view.innerHTML = `
+    <div class="q-progress"><i style="width:${(L.pos + 1) / L.list.length * 100}%"></i></div>
+    <div class="q-meta">
+      <span>Question <b>${L.pos + 1}</b> / ${L.list.length}</span>
+      ${statusBadge}${extraBadge(q)}
+      <span class="score"><span class="badge g">✓ ${L.ok}</span><span class="badge r">✗ ${L.bad}</span></span>
+    </div>
+    <article class="q-card">
+      <div class="q-top">
+        <span class="q-num">#${qi + 1}</span>
+        <div class="q-text">${esc(qText(q))}</div>
+        <button class="star ${isBookmarked(L.subj, qi) ? "on" : ""}" id="star" aria-label="Bookmark">${isBookmarked(L.subj, qi) ? "★" : "☆"}</button>
+      </div>
+      ${imgHtml(q)}
+      <div id="opts">${optsHtml}</div>
+      ${fb}
+    </article>
+    <div class="dock"><div class="dock-in">
+      <button class="btn ghost icon" id="l-prev" ${L.pos === 0 ? "disabled" : ""} aria-label="Previous">‹</button>
+      ${answered
+        ? `<button class="btn" id="l-next">${isLast ? "Finish set" : "Next ›"}</button>`
+        : `<button class="btn ghost" id="l-skip">${isLast ? "Finish set" : "Skip ›"}</button>`}
+    </div></div>
+  `;
+
+  $("#opts").onclick = e => {
+    const b = e.target.closest(".opt");
+    if (!b || answered) return;
+    answerLearn(+b.dataset.oi);
+  };
+  $("#star").onclick = () => {
+    const on = toggleBookmark(L.subj, qi);
+    toast(on ? "Question bookmarked ⭐" : "Bookmark removed");
+    const st = $("#star"); st.classList.toggle("on", on); st.textContent = on ? "★" : "☆";
+  };
+  $("#l-prev").onclick = () => { if (L.pos > 0) { L.pos--; savePos(); renderLearn(); } };
+  ($("#l-next") || $("#l-skip")).onclick = nextLearn;
+  bindZoom();
+  if (answered) {
+    // on a phone, bring the explanation into view
+    const f = view.querySelector(".feedback");
+    if (f && f.getBoundingClientRect().bottom > window.innerHeight - 80) f.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 }
-
-/* --- MINI-TEST DIN GREȘELI --- */
-function startMistakesTest() {
-  isMistakeMode = true;
-  shuffledQuestions = [...wrongQuestions]; // Noul test conține doar greșelile
-  currentQuestion = 0;
-  userAnswers = [];
-  answered = [];
-  // Oferim 1 minut pentru fiecare întrebare recapitulată
-  timeLeft = shuffledQuestions.length * 60; 
-  
-  if(resultEl) resultEl.innerHTML = "";
-  
-  examTitleEl.textContent = "REVIEW MISTAKES";
-  showSection(quizSection);
-  
-  loadQuestion();
-  startTimer();
+function answerLearn(oi) {
+  const L = learn, qi = L.list[L.pos], q = questionBanks[L.subj][qi];
+  L.answers[L.pos] = oi;
+  const ok = oi === q.correctIndex;
+  if (ok) L.ok++; else L.bad++;
+  record(L.subj, qi, ok);
+  if (ok && L.sequential && L.filter === "all") user.learnPos[L.subj] = Math.max(user.learnPos[L.subj] || 0, L.pos + 1);
+  saveUser();
+  if (navigator.vibrate && !ok) navigator.vibrate(60);
+  renderLearn();
+  if (ok && user.settings.autoNext) setTimeout(() => { if (learn === L && L.answers[L.pos] === oi && currentScreen === "learn") nextLearn(); }, 900);
+}
+function savePos() {
+  if (learn.sequential && learn.filter === "all") { user.learnPos[learn.subj] = learn.pos; saveUser(); }
+}
+function nextLearn() {
+  const L = learn;
+  if (L.pos < L.list.length - 1) { L.pos++; savePos(); renderLearn(); }
+  else finishLearn();
+}
+function finishLearn() {
+  const L = learn, s = SUBJ[L.subj];
+  if (L.sequential && L.filter === "all") { user.learnPos[L.subj] = 0; saveUser(); }
+  currentScreen = "learn-done";
+  setTop(s.name, "Set finished", L.back);
+  const wrongPos = Object.keys(L.answers).filter(p => L.answers[p] !== questionBanks[L.subj][L.list[p]].correctIndex);
+  const done = L.ok + L.bad;
+  const pct = done ? Math.round(L.ok / done * 100) : 0;
+  view.innerHTML = `
+    <section class="result-hero ${pct >= PASS_PERCENTAGE ? "pass" : "fail"}" style="${done ? "" : "background:linear-gradient(135deg,#475569,#1e293b)"}">
+      <div class="big">${done ? pct + "%" : "–"}</div>
+      <div class="verdict">SET FINISHED</div>
+      <p>${L.ok} correct · ${L.bad} wrong · ${L.list.length - done} skipped</p>
+    </section>
+    ${wrongPos.length ? `<button class="btn block" id="ld-retry" style="margin-bottom:10px">🎯 Repeat the ${wrongPos.length} wrong ones</button>` : ""}
+    <button class="btn ghost block" id="ld-back">Back</button>
+  `;
+  const rt = $("#ld-retry");
+  if (rt) rt.onclick = () => startLearn(L.subj, "custom", false, L.back, wrongPos.map(p => L.list[p]));
+  $("#ld-back").onclick = L.back;
 }
 
-/* Modificare minoră în startQuiz() pentru a reseta modul */
-const originalStartQuiz = startQuiz;
-startQuiz = function() {
-  isMistakeMode = false;
-  originalStartQuiz();
+/* =====================================================================
+   BROWSE
+   ===================================================================== */
+function renderBrowse(subj) {
+  currentScreen = "browse";
+  const s = SUBJ[subj], bank = questionBanks[subj];
+  setTop(s.name, "Browse questions", () => renderSubject(subj));
+  let filter = "all", query = "";
+  const hasExtra = countExtra(subj) > 0;
+  view.innerHTML = `
+    <div class="search"><input id="b-search" type="search" placeholder="Search questions and answers…" autocomplete="off"></div>
+    <div class="tabs" id="b-tabs">
+      <button data-f="all" class="on">All</button>
+      <button data-f="wrong">Wrong</button>
+      <button data-f="unseen">Not seen</button>
+      <button data-f="bookmarks">Starred</button>
+      ${hasExtra ? `<button data-f="extra">Extra</button>` : ""}
+    </div>
+    <p class="muted" id="b-count" style="margin:0 4px 10px;font-size:13px"></p>
+    <div id="b-list"></div>
+    <div id="b-more"></div>`;
+  const PAGE = 40;
+  let shown = PAGE, items = [];
+  function compute() {
+    const q = query.toLowerCase();
+    items = indicesFor(subj, filter).filter(i => !q || (bank[i].question + " " + bank[i].options.join(" ") + " " + (i + 1)).toLowerCase().includes(q));
+    shown = PAGE; draw();
+  }
+  function draw() {
+    $("#b-count").textContent = `${items.length} questions`;
+    $("#b-list").innerHTML = items.slice(0, shown).map(i => {
+      const q = bank[i], r = rec(subj, i);
+      const st = !r ? "" : r.l === 1 ? `<span class="b-status badge g">known</span>` : `<span class="b-status badge r">wrong</span>`;
+      return `<div class="b-item">
+        <div class="bq"><span class="q-num">#${i + 1}</span><span>${esc(qText(q))} ${extraBadge(q)}</span>${st}</div>
+        ${q.img ? `<img class="thumb" src="${esc(q.img)}" data-zoom="${esc(q.img)}" alt="" loading="lazy">` : ""}
+        <ul>${q.options.map((o, k) => `<li class="${k === q.correctIndex ? "c" : ""}">${esc(o)}</li>`).join("")}</ul>
+        ${q.explanation ? `<details><summary>Explanation</summary><p>${esc(q.explanation)}</p>${sourceHtml(q)}</details>` : ""}
+      </div>`;
+    }).join("") || `<div class="empty">No questions found.</div>`;
+    $("#b-more").innerHTML = items.length > shown ? `<button class="btn ghost block" id="b-more-btn">Show more (${items.length - shown})</button>` : "";
+    const mb = $("#b-more-btn");
+    if (mb) mb.onclick = () => { shown += PAGE; draw(); };
+    bindZoom();
+  }
+  let t;
+  $("#b-search").oninput = e => { clearTimeout(t); t = setTimeout(() => { query = e.target.value.trim(); compute(); }, 180); };
+  $("#b-tabs").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    filter = b.dataset.f;
+    $("#b-tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    compute();
+  };
+  compute();
 }
 
+/* =====================================================================
+   EXAM SIMULATION
+   ===================================================================== */
+let exam = null;
+function startExam(key) {
+  const useExtras = !!user.settings.examExtras;
+  const pick = (k) => questionBanks[k].map((q, i) => ({ subj: k, qi: i, extra: !!q.extra })).filter(x => useExtras || !x.extra);
+  let pool;
+  if (key === "mix") {
+    pool = [];
+    SUBJECTS.filter(s => s.key !== "knowledge").forEach(s => pool.push(...pick(s.key)));
+  } else pool = pick(key);
+  const items = shuffleArr(pool).slice(0, QUESTIONS_PER_TEST).map(it => {
+    const q = questionBanks[it.subj][it.qi];
+    const idx = q.options.map((_, i) => i);
+    return { subj: it.subj, qi: it.qi, order: user.settings.shuffle ? shuffleArr(idx) : idx, ans: undefined, flag: false };
+  });
+  exam = { key, items, pos: 0, left: TEST_TIME_SECONDS, started: Date.now(), done: false, timer: null, showGrid: false };
+  exam.timer = setInterval(tickExam, 1000);
+  renderExam();
+}
+function tickExam() {
+  if (!exam || exam.done) return;
+  exam.left = TEST_TIME_SECONDS - Math.floor((Date.now() - exam.started) / 1000);
+  const chip = $("#ex-timer");
+  if (chip) { chip.textContent = fmtTime(exam.left); chip.classList.toggle("low", exam.left <= 120); }
+  if (exam.left <= 0) { toast("Time is up!"); submitExam(); }
+}
+function stopExam() { if (exam) { clearInterval(exam.timer); exam.done = true; } }
+function examTitle() { return exam.key === "mix" ? "PPL mix exam" : SUBJ[exam.key].name; }
+async function leaveExam() {
+  const ok = await confirmBox("Leave the exam?", "The exam in progress will be cancelled and not saved.", "Leave", "Stay", true);
+  if (!ok) return;
+  stopExam();
+  exam.key === "mix" ? renderHome() : renderSubject(exam.key);
+}
+function renderExam() {
+  currentScreen = "exam";
+  const E = exam, it = E.items[E.pos], q = questionBanks[it.subj][it.qi];
+  const answeredN = E.items.filter(x => x.ans !== undefined).length;
+  setTop(examTitle(), `Answered ${answeredN}/${E.items.length}`, leaveExam,
+    `<span class="timer-chip ${E.left <= 120 ? "low" : ""}" id="ex-timer">${fmtTime(E.left)}</span>`);
 
-/* --- SISTEMUL DE VIZUALIZARE ȘI ADNOTARE ANEXE --- */
-const imageViewer = document.getElementById("image-viewer");
-const viewerImg = document.getElementById("viewer-img");
-const viewerCanvas = document.getElementById("viewer-canvas");
-let ctx = viewerCanvas ? viewerCanvas.getContext("2d") : null;
+  const opts = it.order.map((oi, k) =>
+    `<button class="opt ${it.ans === oi ? "sel" : ""}" data-oi="${oi}"><span class="l">${LETTERS[k]}</span><span class="t">${esc(q.options[oi])}</span></button>`).join("");
 
-let isDrawing = false;
-let lastX = 0;
-let lastY = 0;
+  view.innerHTML = `
+    <div class="q-progress"><i style="width:${answeredN / E.items.length * 100}%"></i></div>
+    <div class="q-meta">
+      <span>Question <b>${E.pos + 1}</b> / ${E.items.length}</span>
+      ${E.key === "mix" ? `<span class="badge">${esc(SUBJ[it.subj].name)}</span>` : ""}
+      <span class="spacer"></span>
+      <button class="flag-btn ${it.flag ? "on" : ""}" id="ex-flag">🚩 ${it.flag ? "Flagged" : "Flag"}</button>
+      <button class="flag-btn" id="ex-grid-btn">▦ Grid</button>
+    </div>
+    <section class="card ${E.showGrid ? "" : "hidden"}" id="ex-grid-card">
+      <div class="grid" id="ex-grid">${E.items.map((x, i) =>
+        `<button data-i="${i}" class="${x.ans !== undefined ? "ans" : ""} ${x.flag ? "flag" : ""} ${i === E.pos ? "cur" : ""}">${i + 1}</button>`).join("")}</div>
+      <div class="grid-legend"><span><i style="background:var(--accent-soft);border:1.5px solid var(--accent)"></i>answered</span>
+        <span><i style="background:var(--surface-2);border:1.5px solid var(--line)"></i>unanswered</span>
+        <span><i style="background:var(--warn);border-radius:50%"></i>flagged</span></div>
+    </section>
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-text">${esc(qText(q))}</div>
+      </div>
+      ${imgHtml(q)}
+      <div id="opts">${opts}</div>
+    </article>
+    <div style="text-align:center;margin-top:16px">
+      <button class="btn ${answeredN === E.items.length ? "ok" : "ghost"}" id="ex-submit">Submit exam (${answeredN}/${E.items.length})</button>
+    </div>
+    <div class="dock"><div class="dock-in">
+      <button class="btn ghost" id="ex-prev" ${E.pos === 0 ? "disabled" : ""}>‹ Back</button>
+      <button class="btn" id="ex-next">${E.pos === E.items.length - 1 ? "Submit" : "Next ›"}</button>
+    </div></div>`;
 
+  $("#opts").onclick = e => {
+    const b = e.target.closest(".opt"); if (!b) return;
+    it.ans = +b.dataset.oi;
+    view.querySelectorAll("#opts .opt").forEach(x => x.classList.toggle("sel", x === b));
+    // move on to the next question automatically
+    setTimeout(() => {
+      if (!exam || exam.done || exam.items[exam.pos] !== it) return;
+      if (E.pos < E.items.length - 1) E.pos++;
+      renderExam();
+    }, 280);
+  };
+  $("#ex-flag").onclick = () => { it.flag = !it.flag; renderExam(); };
+  $("#ex-grid-btn").onclick = () => { E.showGrid = !E.showGrid; $("#ex-grid-card").classList.toggle("hidden", !E.showGrid); };
+  $("#ex-grid").onclick = e => { const b = e.target.closest("button"); if (!b) return; E.pos = +b.dataset.i; renderExam(); };
+  $("#ex-prev").onclick = () => { if (E.pos > 0) { E.pos--; renderExam(); } };
+  $("#ex-next").onclick = () => { if (E.pos < E.items.length - 1) { E.pos++; renderExam(); } else askSubmit(); };
+  $("#ex-submit").onclick = askSubmit;
+  bindZoom();
+}
+async function askSubmit() {
+  const E = exam;
+  const un = E.items.filter(x => x.ans === undefined).length;
+  const fl = E.items.filter(x => x.flag).length;
+  let txt = un ? `You have ${un} unanswered questions (they count as wrong).` : "You have answered every question.";
+  if (fl) txt += ` ${fl} are flagged for review.`;
+  const ok = await confirmBox("Submit the exam?", txt, "Submit", "Keep checking");
+  if (ok && exam === E && !E.done) submitExam();
+}
+function submitExam() {
+  const E = exam;
+  if (!E || E.done) return;
+  stopExam();
+  let score = 0;
+  E.items.forEach(it => {
+    const q = questionBanks[it.subj][it.qi];
+    it.ok = it.ans === q.correctIndex;
+    if (it.ok) score++;
+    if (it.ans !== undefined) record(it.subj, it.qi, it.ok);
+  });
+  const total = E.items.length;
+  const percentage = (score / total * 100).toFixed(2);
+  const used = Math.min(TEST_TIME_SECONDS, Math.round((Date.now() - E.started) / 1000));
+  E.result = { score, total, percentage, used, passed: parseFloat(percentage) >= PASS_PERCENTAGE };
+  user.history.push({
+    date: new Date().toLocaleString("en-GB"), ts: Date.now(),
+    score, total, percentage,
+    subject: E.key === "mix" ? "PPL mix" : SUBJ[E.key].name, subjectKey: E.key,
+    timeUsed: used
+  });
+  saveUser();
+  renderResult();
+}
+function renderResult(tab = "wrong") {
+  currentScreen = "result";
+  const E = exam, R = E.result;
+  const back = () => E.key === "mix" ? renderHome() : renderSubject(E.key);
+  setTop("Result", examTitle(), back);
+  const wrong = E.items.filter(x => !x.ok);
+  const shown = tab === "wrong" ? wrong : E.items;
+  view.innerHTML = `
+    <section class="result-hero ${R.passed ? "pass" : "fail"}">
+      <div class="big">${parseFloat(R.percentage).toFixed(0)}%</div>
+      <div class="verdict">${R.passed ? "PASS" : "FAIL"}</div>
+      <p>${R.score} of ${R.total} correct · pass mark ${PASS_PERCENTAGE}% (min. ${Math.ceil(R.total * PASS_PERCENTAGE / 100)}) · time ${fmtTime(R.used)}</p>
+    </section>
+    ${wrong.length ? `<button class="btn block" id="r-retry" style="margin-bottom:10px">🎯 Learn the ${wrong.length} wrong ones</button>` : ""}
+    <div class="row" style="margin-bottom:6px">
+      <button class="btn ghost" style="flex:1" id="r-again">🔁 New exam</button>
+      <button class="btn ghost" style="flex:1" id="r-back">Done</button>
+    </div>
+    <h3 class="section-title">Review</h3>
+    <div class="tabs" id="r-tabs">
+      <button data-t="wrong" class="${tab === "wrong" ? "on" : ""}">Wrong (${wrong.length})</button>
+      <button data-t="all" class="${tab === "all" ? "on" : ""}">All (${E.items.length})</button>
+    </div>
+    <section class="card" style="padding:12px">
+      <div class="grid" id="r-grid">${E.items.map((x, i) => `<button data-i="${i}" class="${x.ok ? "ok" : "bad"}">${i + 1}</button>`).join("")}</div>
+    </section>
+    <div id="r-list">${shown.length ? shown.map(it => reviewItem(it, E.items.indexOf(it))).join("") : `<div class="empty">No mistakes. Well done! ✈️</div>`}</div>`;
+  const rt = $("#r-retry");
+  if (rt) rt.onclick = () => {
+    if (E.key === "mix") {
+      const bySubj = {};
+      wrong.forEach(w => (bySubj[w.subj] = bySubj[w.subj] || []).push(w.qi));
+      const first = Object.keys(bySubj)[0];
+      startLearn(first, "custom", false, () => renderResult(tab), bySubj[first]);
+      if (Object.keys(bySubj).length > 1) toast("Mistakes from the other subjects are in “My mistakes”");
+    } else startLearn(E.key, "custom", false, () => renderResult(tab), wrong.map(w => w.qi));
+  };
+  $("#r-again").onclick = () => startExam(E.key);
+  $("#r-back").onclick = back;
+  $("#r-tabs").onclick = e => { const b = e.target.closest("button"); if (b) renderResult(b.dataset.t); };
+  $("#r-grid").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (tab === "wrong" && E.items[+b.dataset.i].ok) { renderResult("all"); setTimeout(() => scrollToReview(+b.dataset.i), 50); }
+    else scrollToReview(+b.dataset.i);
+  };
+  bindZoom();
+}
+function scrollToReview(i) {
+  const el = document.getElementById("rv-" + i);
+  if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid var(--accent)"; setTimeout(() => el.style.outline = "", 1400); }
+}
+function reviewItem(it, i) {
+  const q = questionBanks[it.subj][it.qi];
+  const yours = it.ans === undefined ? `<i>no answer</i>` : esc(q.options[it.ans]);
+  return `<div class="review-item ${it.ok ? "ok" : "bad"}" id="rv-${i}">
+    <div class="rq">${i + 1}. ${esc(qText(q))} ${extraBadge(q)} <span class="muted" style="font-weight:400;font-size:12px">(#${it.qi + 1}${exam.key === "mix" ? " · " + esc(SUBJ[it.subj].name) : ""})</span></div>
+    ${q.img ? `<img class="thumb" src="${esc(q.img)}" data-zoom="${esc(q.img)}" alt="" style="max-width:160px;border-radius:8px;margin-top:6px;cursor:zoom-in;background:#fff">` : ""}
+    <div class="ra">${it.ok ? `<span class="c">✓ ${yours}</span>`
+      : `Your answer: <span class="y">${yours}</span><br>Correct: <span class="c">${esc(q.options[q.correctIndex])}</span>`}</div>
+    ${!it.ok && q.explanation ? `<details style="margin-top:6px;font-size:13.5px"><summary style="color:var(--accent);font-weight:600;cursor:pointer">Explanation</summary><p style="margin:6px 0 0">${esc(q.explanation)}</p>${sourceHtml(q)}</details>` : ""}
+  </div>`;
+}
+
+/* =====================================================================
+   HISTORY
+   ===================================================================== */
+function historyItem(h) {
+  const pass = parseFloat(h.percentage) >= PASS_PERCENTAGE;
+  return `<div class="h-item ${pass ? "pass" : "fail"}">
+    <div><b>${esc(SUBJ[h.subjectKey || h.subject]?.name || h.subject || "Exam")}</b>
+    <div class="muted" style="font-size:12.5px">${esc(h.ts ? fmtDate(h.ts) : h.date)} · ${h.score}/${h.total}${h.timeUsed ? " · " + fmtTime(h.timeUsed) : ""}</div></div>
+    <div class="hp">${Math.round(parseFloat(h.percentage))}%</div>
+  </div>`;
+}
+function renderHistory() {
+  currentScreen = "history";
+  setTop("Exam history", `${user.history.length} simulations`, renderHome);
+  const h = [...user.history].reverse();
+  const passed = h.filter(x => parseFloat(x.percentage) >= PASS_PERCENTAGE).length;
+  const avg = h.length ? Math.round(h.reduce((a, x) => a + parseFloat(x.percentage), 0) / h.length) : 0;
+  view.innerHTML = h.length ? `
+    <section class="card"><div class="stat-grid" style="margin-top:0;grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><b>${h.length}</b><small>exams</small></div>
+      <div class="stat g"><b>${passed}</b><small>passed</small></div>
+      <div class="stat y"><b>${avg}%</b><small>average</small></div>
+    </div></section>
+    ${h.map(historyItem).join("")}
+    <div style="text-align:center;margin-top:14px"><button class="link" id="h-clear" style="color:var(--bad)">Clear history</button></div>`
+    : `<div class="empty">📋<br><br>You haven't taken any exam simulation yet.</div>`;
+  const c = $("#h-clear");
+  if (c) c.onclick = async () => {
+    if (await confirmBox("Clear history?", "All exam simulation results will be deleted.", "Clear", "Cancel", true)) {
+      user.history = []; saveUser(); renderHistory();
+    }
+  };
+}
+
+/* =====================================================================
+   ANNEX VIEWER (zoom + drawing; drawings stay in place when zooming)
+   ===================================================================== */
+const viewer = $("#image-viewer"), vImg = $("#viewer-img"), vCanvas = $("#viewer-canvas"), vBox = $("#v-box"), vStage = $("#v-stage");
+const vctx = vCanvas.getContext("2d");
+let vZoom = 1, vStrokes = [], vCur = null, vDraw = false, vColor = "#e53935";
+
+function bindZoom() {
+  view.querySelectorAll("[data-zoom]").forEach(img => img.onclick = () => openImageViewer(img.dataset.zoom));
+}
 function openImageViewer(src) {
-  if(!ctx) ctx = viewerCanvas.getContext("2d");
-  viewerImg.src = src;
-  imageViewer.style.display = "flex";
-  
-  // Sincronizăm pânza de desen (canvas) cu dimensiunile reale afișate ale imaginii
-  viewerImg.onload = () => {
-    viewerCanvas.width = viewerImg.clientWidth;
-    viewerCanvas.height = viewerImg.clientHeight;
-    ctx.lineWidth = 3;
-    ctx.lineCap = "round";
-    ctx.strokeStyle = "#e74c3c"; // Culoarea liniei de desen (Roșu)
-  };
+  vStrokes = []; vZoom = 1; setDrawMode(false);
+  vImg.onload = () => layoutViewer();
+  vImg.src = src;
+  viewer.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  if (vImg.complete && vImg.naturalWidth) layoutViewer();
 }
-
 function closeImageViewer() {
-  imageViewer.style.display = "none";
-  clearCanvas(); // Curățăm desenul când ieșim
+  viewer.classList.add("hidden");
+  document.body.style.overflow = "";
 }
-
-function clearCanvas() {
-  if(ctx) ctx.clearRect(0, 0, viewerCanvas.width, viewerCanvas.height);
+function layoutViewer() {
+  const fitW = vStage.clientWidth - 16, fitH = vStage.clientHeight - 16;
+  const ratio = vImg.naturalWidth / vImg.naturalHeight || 1;
+  let w = Math.min(fitW, fitH * ratio, vImg.naturalWidth * 2.5);
+  w = w * vZoom;
+  vBox.style.width = w + "px";
+  const h = w / ratio;
+  const dpr = window.devicePixelRatio || 1;
+  vCanvas.width = Math.round(w * dpr); vCanvas.height = Math.round(h * dpr);
+  $("#v-zoom-lbl").textContent = Math.round(vZoom * 100) + "%";
+  redraw();
 }
-
-// Obținerea coordonatelor precise (mouse sau atingere pe telefon)
-function getMousePos(e) {
-  const rect = viewerCanvas.getBoundingClientRect();
-  if (e.touches && e.touches.length > 0) {
-    return {
-      x: e.touches[0].clientX - rect.left,
-      y: e.touches[0].clientY - rect.top
-    };
-  }
-  return {
-    x: e.clientX - rect.left,
-    y: e.clientY - rect.top
-  };
+function redraw() {
+  const W = vCanvas.width, H = vCanvas.height;
+  vctx.clearRect(0, 0, W, H);
+  vctx.lineCap = "round"; vctx.lineJoin = "round";
+  [...vStrokes, vCur].filter(Boolean).forEach(s => {
+    vctx.strokeStyle = s.color; vctx.lineWidth = 3 * (window.devicePixelRatio || 1);
+    vctx.beginPath();
+    s.pts.forEach((p, i) => i ? vctx.lineTo(p[0] * W, p[1] * H) : vctx.moveTo(p[0] * W, p[1] * H));
+    if (s.pts.length === 1) vctx.lineTo(s.pts[0][0] * W + .5, s.pts[0][1] * H);
+    vctx.stroke();
+  });
 }
-
-function startDrawing(e) {
+function setDrawMode(on) {
+  vDraw = on;
+  viewer.classList.toggle("drawing", on);
+  $("#v-draw").classList.toggle("active", on);
+  $("#v-pan").classList.toggle("active", !on);
+}
+function vPos(e) {
+  const r = vCanvas.getBoundingClientRect();
+  const t = e.touches ? e.touches[0] : e;
+  return [(t.clientX - r.left) / r.width, (t.clientY - r.top) / r.height];
+}
+function vStart(e) {
+  if (!vDraw || (e.touches && e.touches.length > 1)) return;
   e.preventDefault();
-  isDrawing = true;
-  const pos = getMousePos(e);
-  lastX = pos.x;
-  lastY = pos.y;
+  vCur = { color: vColor, pts: [vPos(e)] }; redraw();
 }
-
-function draw(e) {
-  if (!isDrawing) return;
-  e.preventDefault(); // Împiedică derularea paginii pe telefoane
-  const pos = getMousePos(e);
-  ctx.beginPath();
-  ctx.moveTo(lastX, lastY);
-  ctx.lineTo(pos.x, pos.y);
-  ctx.stroke();
-  lastX = pos.x;
-  lastY = pos.y;
+function vMove(e) {
+  if (!vCur) return;
+  e.preventDefault();
+  vCur.pts.push(vPos(e)); redraw();
 }
-
-function stopDrawing() {
-  isDrawing = false;
+function vEnd() { if (vCur) { vStrokes.push(vCur); vCur = null; redraw(); } }
+vCanvas.addEventListener("mousedown", vStart);
+vCanvas.addEventListener("mousemove", vMove);
+window.addEventListener("mouseup", vEnd);
+vCanvas.addEventListener("touchstart", vStart, { passive: false });
+vCanvas.addEventListener("touchmove", vMove, { passive: false });
+vCanvas.addEventListener("touchend", vEnd);
+vCanvas.addEventListener("touchcancel", vEnd);
+$("#v-close").onclick = closeImageViewer;
+$("#v-pan").onclick = () => setDrawMode(false);
+$("#v-draw").onclick = () => setDrawMode(true);
+$("#v-undo").onclick = () => { vStrokes.pop(); redraw(); };
+$("#v-clear").onclick = () => { vStrokes = []; redraw(); };
+function vZoomBy(f) {
+  const cx = (vStage.scrollLeft + vStage.clientWidth / 2) / vStage.scrollWidth;
+  const cy = (vStage.scrollTop + vStage.clientHeight / 2) / vStage.scrollHeight;
+  vZoom = Math.min(5, Math.max(1, +(vZoom * f).toFixed(2)));
+  layoutViewer();
+  vStage.scrollLeft = cx * vStage.scrollWidth - vStage.clientWidth / 2;
+  vStage.scrollTop = cy * vStage.scrollHeight - vStage.clientHeight / 2;
 }
+$("#v-zoom-in").onclick = () => vZoomBy(1.4);
+$("#v-zoom-out").onclick = () => vZoomBy(1 / 1.4);
+vStage.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); vZoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15); } }, { passive: false });
+$("#v-colors").onclick = e => {
+  const d = e.target.closest(".dot"); if (!d) return;
+  vColor = d.dataset.color;
+  $("#v-colors").querySelectorAll(".dot").forEach(x => x.classList.toggle("active", x === d));
+  setDrawMode(true);
+};
+window.addEventListener("resize", () => { if (!viewer.classList.contains("hidden")) layoutViewer(); });
 
-// Atașarea evenimentelor pentru Mouse (Desktop)
-if(viewerCanvas) {
-  viewerCanvas.addEventListener("mousedown", startDrawing);
-  viewerCanvas.addEventListener("mousemove", draw);
-  viewerCanvas.addEventListener("mouseup", stopDrawing);
-  viewerCanvas.addEventListener("mouseout", stopDrawing);
+/* =====================================================================
+   KEYBOARD (desktop): 1-4 / A-D answer, ← → navigate, Enter next
+   ===================================================================== */
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) return;
+  if (!viewer.classList.contains("hidden")) { if (e.key === "Escape") closeImageViewer(); return; }
+  if (!$("#modal").classList.contains("hidden")) return;
+  const k = e.key.toLowerCase();
+  const n = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);
+  if (currentScreen === "learn" || currentScreen === "exam") {
+    const opts = view.querySelectorAll("#opts .opt");
+    if (n >= 0 && opts[n] && !opts[n].disabled) { opts[n].click(); return; }
+    if (k === "arrowleft") { const b = $("#l-prev") || $("#ex-prev"); if (b && !b.disabled) b.click(); }
+    if (k === "arrowright" || k === "enter") { const b = $("#l-next") || $("#l-skip") || $("#ex-next"); if (b) b.click(); }
+  }
+});
+window.addEventListener("beforeunload", e => { if (exam && !exam.done) { e.preventDefault(); e.returnValue = ""; } });
 
-  // Atașarea evenimentelor pentru Touch (Mobile/Tablete)
-  viewerCanvas.addEventListener("touchstart", startDrawing, {passive: false});
-  viewerCanvas.addEventListener("touchmove", draw, {passive: false});
-  viewerCanvas.addEventListener("touchend", stopDrawing);
-}
+/* =====================================================================
+   START
+   ===================================================================== */
+(function init() {
+  if (store.raw("darkMode") === "on") toggleDarkMode();
+  const logged = store.raw("loggedUser");
+  const u = logged && users.find(x => x.username === logged);
+  if (u) loginUser(u); else renderAuth();
+})();
